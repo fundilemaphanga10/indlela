@@ -1,10 +1,51 @@
 # Indlela Eswatini
 
-Find your way through the paperwork: a map and checklist that shows which offices to visit in Eswatini, in what order, with the documents and fees for each.
+Find your way through the paperwork.
 
-**Site:** https://fundilemaphanga10.github.io/indlela/
+**This is not a government website.** It is an independent guide. Confirm fees and offices before you travel.
 
-Independent project. Not a government website. Confirm fees and offices before you travel.
+**Open the guide:** https://fundilemaphanga10.github.io/indlela/
+
+## What it does
+
+Getting an ID, a passport or a trading licence in Eswatini can mean several offices, in a certain order, with different documents and fees at each. One missing paper can cost a day's travel.
+
+Pick what you need to do and your nearest town. The guide shows:
+
+- which offices to visit, in order, on a map
+- which documents to bring to each one
+- what each step costs, where a fee is published
+- what can be done online
+- where the information came from and when it was last checked
+
+It covers 16 services and 13 towns. It works on a phone or a laptop, and pages you have opened keep working without a connection.
+
+## What it stands for
+
+- **Free.** No charge, no adverts, no account. Nobody should have to pay to find out what a public office needs from them.
+- **Open source.** Anyone can read, copy, correct, translate or reuse it, including for another country. See [Licence](#licence).
+- **Useful.** It is judged by one thing: does it save someone a wasted trip?
+- **Honest.** It shows its sources, says what is not confirmed, and writes "Ask" when a fee is unknown.
+- **Private.** No cookies or tracking. Your choices stay on your own device.
+
+## How reliable is it?
+
+It was put together from government pages, official notices and news reports. **No office has confirmed any of the services yet.** Some official pages are undated or disagree with each other, and the guide says so where that matters. [VERIFY.md](VERIFY.md) lists what still needs confirming, and [UPKEEP.md](UPKEEP.md) explains how it is kept up to date.
+
+## How you can help
+
+You do not need to write code.
+
+- **Been to an office lately?** [Say what was right or wrong](../../issues/new/choose). Give the office, the town and the date.
+- **Speak siSwati?** Correct the draft translation in [`siswati.js`](siswati.js).
+- **Know an office's exact location?** Report it, or add it to OpenStreetMap.
+- **Write code?** Open a pull request. Automatic checks will run on it.
+
+Reports are public. Please leave out ID numbers, officials' names and photos of personal documents.
+
+---
+
+# For people editing the guide
 
 ## Files
 
@@ -83,3 +124,11 @@ No accounts, cookies or tracking. Ticks and choices are kept in the visitor's ow
 - Roads, streets and buildings: © OpenStreetMap contributors, Open Database License (ODbL). Keep the credit on the map. https://www.openstreetmap.org/copyright
 - Boundaries: geoBoundaries. https://www.geoboundaries.org
 - Procedures and fees: the sources linked under each service.
+
+## Licence
+
+The code and the text of the guide are under the [MIT Licence](LICENSE): use them for anything, including commercially, as long as you keep the licence notice. There is no warranty.
+
+The map data is not covered by it. `geo.js` and `streets/` contain OpenStreetMap data under the ODbL, which has its own rules on credit and sharing.
+
+If you reuse the guide, please do not present it as a government service, and keep the dates and sources with the information.

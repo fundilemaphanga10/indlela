@@ -27,9 +27,10 @@ button,select{font:inherit;color:inherit;min-height:44px}:focus-visible{outline:
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-.note{background:var(--ink);color:var(--bg);padding:8px max(16px,3vw);font-size:14px}
+#draft{background:var(--warn);padding:8px max(16px,3vw);font-size:14px}.note p{flex:1 1 240px}#lang{display:flex;gap:4px}#lang[hidden]{display:none}#lang button{min-height:44px;padding:0 12px;border:1px solid var(--bg);border-radius:6px;background:none;color:inherit;font-size:15px;font-weight:600;cursor:pointer}#lang [aria-pressed=true]{background:var(--bg);color:var(--ink)}
+.note{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;background:var(--ink);color:var(--bg);padding:8px max(16px,3vw);font-size:14px}
 main{display:grid;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
-.mb{flex:1;min-height:0;display:flex;flex-direction:column}.map{grid-row:1/3;align-self:start;background:var(--field);position:sticky;top:0;height:calc(100vh - 38px);max-height:940px;padding:24px max(16px,3vw) 12px;display:flex;flex-direction:column}
+.mb{flex:1;min-height:0;display:flex;flex-direction:column}.map{grid-row:1/3;align-self:start;background:var(--field);position:sticky;top:0;height:calc(100vh - 62px);max-height:940px;padding:24px max(16px,3vw) 12px;display:flex;flex-direction:column}
 .map h1{font-size:clamp(32px,3.4vw,46px)}.mw{position:relative;flex:1;min-height:0;margin-top:8px}.map svg{position:absolute;inset:0;width:100%;height:100%}.pm{position:absolute;right:8px;top:8px;display:grid;gap:6px}
 .map p{font-size:13px}.map #tg{font-size:17px;font-weight:600;margin-top:2px}
 svg text{font-family:Overpass,sans-serif;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-linejoin:round}
@@ -38,11 +39,12 @@ svg path{vector-effect:non-scaling-stroke}svg{touch-action:pan-y;user-select:non
 .z{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}#zt{display:contents}.z button,.pm button{background:var(--bg);border:2px solid var(--ink);border-radius:6px;padding:0 12px;font-weight:600;font-size:15px;line-height:1.2;cursor:pointer;min-width:44px}.z button:disabled,.pm button:disabled{opacity:.45;cursor:default}#zfit{background:var(--ink);color:var(--bg)}#zin,#zout{font-size:22px;padding:0}
 
 </style>
-<p class="note">Independent guide, not a government website. Confirm fees and offices before you travel.</p>
+<div class="note"><p data-t>Independent guide, not a government website. Confirm fees and offices before you travel.</p><div id="lang" role="group" aria-label="Language" hidden><button id="l-en" lang="en">English</button><button id="l-ss" lang="ss">siSwati</button></div></div>
+<p id="draft" hidden></p>
 <main><section class="map" aria-label="Map"><div class="hd"><h1 id="nm">Indlela</h1><p id="tg">Find your way through Eswatini paperwork</p></div>
 <div class="mb"><div class="mw"><svg id="svg" viewBox="0 0 600 800" role="img" aria-label="Map of Eswatini with your stops numbered in order"></svg><span id="load" role="status"></span><div class="pm"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button></div></div>
-<div class="z"><button id="zfit">Zoom to stops</button><span id="zt"></span><button id="zall">Whole country</button></div>
-<p>Solid pins are on the building. Outlined pins mark only the town. Dashed lines show the order of stops, not a route to follow. Map data <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>.</p></div></section>
+<div class="z"><button id="zfit">Zoom to stops</button><span id="zt"></span><button id="zall" data-t>Whole country</button></div>
+<p><span data-t>Solid pins are on the building. Outlined pins mark only the town. Dashed lines show the order of stops, not a route to follow. Map data</span> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>.</p></div></section>
 <style>
 .top{padding:24px max(16px,3vw) 0;max-width:760px}.plan{padding:0 max(16px,3vw) 48px;max-width:760px}
 .pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -66,14 +68,19 @@ select{width:100%;font-size:16px;background:var(--bg);border:2px solid var(--ink
 .src h2{font-size:21px;margin:26px 0 8px}.src li{margin:6px 0}.src ul{padding-left:20px}
 @media(max-width:480px){.pick{grid-template-columns:minmax(0,1fr)}.sum span{font-size:13px}}
 </style>
-<section class="top"><noscript><p class="warn">This guide needs JavaScript turned on.</p></noscript><div class="pick" id="pick"></div><div class="loc"><button id="loc" hidden>Use my location</button><span id="locm" role="status"></span></div></section>
+<section class="top"><noscript><p class="warn">This guide needs JavaScript turned on.</p></noscript><div class="pick" id="pick"></div><div class="loc"><button id="loc" data-t hidden>Use my location</button><span id="locm" role="status"></span></div></section>
 <section class="plan"><h2 id="pt"></h2><div class="sum" id="sum" aria-live="polite"></div><p id="ok"></p><div id="online"></div><div id="stops"></div>
-<div class="act"><button id="copy">Copy checklist</button><button id="print">Print</button><button id="reset">Clear ticks</button><a id="wa" class="btn" target="_blank" rel="noopener" hidden>Share on WhatsApp</a><button id="link" hidden>Copy link</button></div><div id="rep"></div><div class="src" id="src"></div></section></main>
+<div class="act"><button id="copy" data-t>Copy checklist</button><button id="print" data-t>Print</button><button id="reset" data-t>Clear ticks</button><a id="wa" data-t class="btn" target="_blank" rel="noopener" hidden>Share on WhatsApp</a><button id="link" data-t hidden>Copy link</button></div><div id="rep"></div><div class="src" id="src"></div></section></main>
 <script src="config.js"></script>
 <script src="geo.js"></script>
 <script src="services.js"></script>
+<script src="siswati.js"></script>
 <script>{
 const $=i=>document.getElementById(i);
+// t() looks up one phrase. tr() does the same sentence by sentence for longer text.
+let L2='en';const t=(s,v)=>{let o=L2=='ss'&&SS[s]||s;if(v)for(const k in v)o=o.replace('{'+k+'}',()=>v[k]);return o};
+const tr=s=>L2=='ss'?SS[s]||s.split(/(?<=[.?!]) /).map(x=>t(x)).join(' '):s;
+const STAT=[...document.querySelectorAll('[data-t]')].map(e=>[e,e.textContent]);
 let st={s:'travel',o:{},t:'Siteki',c:{}};try{const j=JSON.parse(localStorage.getItem('szmap'));if(j&&SV[j.s]&&GEO.towns[j.t])st=j}catch(e){}
 const slug=t=>t.toLowerCase().replace(/[^a-z]/g,''),own=self===top;
 const hs=()=>{const[h,w]=location.hash.slice(1).split('-');if(!Object.hasOwn(SV,h))return;st.s=h;const t=Object.keys(GEO.towns).find(t=>slug(t)==w);if(t)st.t=t;return 1};hs();
@@ -88,21 +95,21 @@ const sel=(id,l,a,v)=>`<label class="f" for="${id}">${l}<select id="${id}">${a.m
 function draw(){
  const P=stops(),sv=SV[st.s],all=P.flatMap(x=>x.items),fee=all.reduce((a,m)=>a+(m[1]||0),0),unk=all.some(m=>m[1]===null);
  const focus=document.activeElement?.id;
- $('pick').innerHTML=sel('svc','What do you need to do?',Object.entries(SV).map(([k,v])=>[k,v.n]),st.s)+sel('town','Nearest town',Object.keys(GEO.towns).sort().map(t=>[t,t]),st.t)+sv.o.map((o,i)=>sel('o'+i,o[0],o[1].map((t,j)=>[j,t]),opts()[i])).join('');
+ $('pick').innerHTML=sel('svc',t('What do you need to do?'),Object.entries(SV).map(([k,v])=>[k,tr(v.n)]),st.s)+sel('town',t('Nearest town'),Object.keys(GEO.towns).sort().map(t=>[t,t]),st.t)+sv.o.map((o,i)=>sel('o'+i,tr(o[0]),o[1].map((x,j)=>[j,tr(x)]),opts()[i])).join('');
  const tn=new Set(P.map(x=>x.town)).size;
- $('sum').innerHTML=`<div><b>${P.length}</b><span>stop${P.length>1?'s':''} in ${tn} town${tn>1?'s':''}</span></div><div><b>${fee?E(fee):unk?'Ask':'Free'}</b><span>${fee?(unk?'plus fees not confirmed':'published fees'):unk?'fee not confirmed':'no published fee to pay'}</span></div><div><b id="done"></b><span>items ticked</span></div>`;
- $('stops').innerHTML=P.map((x,i)=>`<article class="stop"><i>${i+1}</i><div><h3>${x.k}</h3><p class="w">${x.at=='near'?'In or near ':''}${x.town}${x.place?'. '+x.place:''}. <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.p?x.p[3]+','+x.p[4]:x.q+' '+x.town+' Eswatini')}">Open in Google Maps</a><br>${x.p?'Pinned on the map: '+x.p[2]+'.':'Exact building not mapped yet.'}</p><p class="d">${x.d}</p>${x.items.map((m,j)=>`<label class="c"><input type="checkbox" id="c${i}-${j}" data-k="${encodeURIComponent(key(x,i,m))}"${st.c[key(x,i,m)]?' checked':''}><span>${m[0]}</span><b>${m.length>1?(m[1]===null?'Ask':m[1]?E(m[1]):'Free'):''}</b></label>`).join('')}${x.warn?`<p class="warn">${x.warn}</p>`:''}</div></article>`).join('');
- $('src').innerHTML=`<h2>Where this comes from</h2><ul>${sv.s.map(k=>`<li><a target="_blank" rel="noopener" href="${S[k][1]}">${S[k][0]}</a></li>`).join('')}</ul><p>Building pins come from OpenStreetMap, data of 15 December 2026. Other details checked online on ${CHECKED}. Where the source does not set out the order of visits, it has been worked out from what each office asks for.</p>`;
- $('ok').className=sv.ok?'':'no';$('ok').textContent=sv.ok?'Confirmed by '+sv.ok+'.':'Checked online only. No office has confirmed these details yet.';
- $('online').innerHTML=`<div class="on"><h2>Can I do this online?</h2><p>${sv.online?`Partly. The government\u2019s GIYH platform lists: ${sv.online} It needs a login, and this guide has not tested it. <a href="${GIYH}" target="_blank" rel="noopener">Open GIYH</a>`:'No online option was found for this service.'}</p></div>`;
- const url=location.origin+location.pathname+'#'+tag(),msg=sv.n+' in Eswatini: offices, documents and fees. '+url;$('wa').href='https://wa.me/?text='+encodeURIComponent(msg);$('link').dataset.u=url;
- const rt='Change to report for '+sv.n+' ('+st.t+'): ',W=CONFIG.whatsapp,M=CONFIG.email;$('rep').innerHTML=W||M?`<p>Is a fee, document or office wrong?</p><div class="act" style="margin-top:0">${W?`<a target="_blank" rel="noopener" href="https://wa.me/${W}?text=${encodeURIComponent(rt)}">Report it on WhatsApp</a>`:''}${M?`<a href="mailto:${M}?subject=${encodeURIComponent(rt)}">Report it by email</a>`:''}</div>`:'';
- $('pt').textContent=sv.n+', from '+st.t+sv.o.map((o,i)=>'. '+o[0]+': '+o[1][opts()[i]]).join('');
+ $('sum').innerHTML=`<div><b>${P.length}</b><span>${L2=='ss'?t(P.length>1?'stops in {n} towns':'stop in {n} town',{n:tn}):`stop${P.length>1?'s':''} in ${tn} town${tn>1?'s':''}`}</span></div><div><b>${fee?E(fee):t(unk?'Ask':'Free')}</b><span>${t(fee?(unk?'plus fees not confirmed':'published fees'):unk?'fee not confirmed':'no published fee to pay')}</span></div><div><b id="done"></b><span>${t('items ticked')}</span></div>`;
+ $('stops').innerHTML=P.map((x,i)=>`<article class="stop"><i>${i+1}</i><div><h3>${tr(x.k)}</h3><p class="w">${t(x.at=='near'?'In or near {town}':'{town}',{town:x.town})}${x.place?'. '+tr(x.place):''}. <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.p?x.p[3]+','+x.p[4]:x.q+' '+x.town+' Eswatini')}">${t('Open in Google Maps')}</a><br>${x.p?t('Pinned on the map: {place}.',{place:x.p[2]}):t('Exact building not mapped yet.')}</p><p class="d">${tr(x.d)}</p>${x.items.map((m,j)=>`<label class="c"><input type="checkbox" id="c${i}-${j}" data-k="${encodeURIComponent(key(x,i,m))}"${st.c[key(x,i,m)]?' checked':''}><span>${tr(m[0])}</span><b>${m.length>1?(m[1]===null?t('Ask'):m[1]?E(m[1]):t('Free')):''}</b></label>`).join('')}${x.warn?`<p class="warn">${tr(x.warn)}</p>`:''}</div></article>`).join('');
+ $('src').innerHTML=`<h2>${t('Where this comes from')}</h2><ul>${sv.s.map(k=>`<li><a target="_blank" rel="noopener" href="${S[k][1]}">${S[k][0]}</a></li>`).join('')}</ul><p>${t('Building pins come from OpenStreetMap, data of 15 December 2026. Other details checked online on {date}. Where the source does not set out the order of visits, it has been worked out from what each office asks for.',{date:t(CHECKED)})}</p>`;
+ $('ok').className=sv.ok?'':'no';$('ok').textContent=sv.ok?t('Confirmed by {who}.',{who:sv.ok}):t('Checked online only. No office has confirmed these details yet.');
+ $('online').innerHTML=`<div class="on"><h2>${t('Can I do this online?')}</h2><p>${sv.online?`${t('Partly. The government\u2019s GIYH platform lists:')} ${tr(sv.online)} ${t('It needs a login, and this guide has not tested it.')} <a href="${GIYH}" target="_blank" rel="noopener">${t('Open GIYH')}</a>`:t('No online option was found for this service.')}</p></div>`;
+ const url=location.origin+location.pathname+'#'+tag(),msg=t('{service} in Eswatini: offices, documents and fees.',{service:tr(sv.n)})+' '+url;$('wa').href='https://wa.me/?text='+encodeURIComponent(msg);$('link').dataset.u=url;
+ const rt='Change to report for '+sv.n+' ('+st.t+'): ',W=CONFIG.whatsapp,M=CONFIG.email;$('rep').innerHTML=W||M?`<p>${t('Is a fee, document or office wrong?')}</p><div class="act" style="margin-top:0">${W?`<a target="_blank" rel="noopener" href="https://wa.me/${W}?text=${encodeURIComponent(rt)}">${t('Report it on WhatsApp')}</a>`:''}${M?`<a href="mailto:${M}?subject=${encodeURIComponent(rt)}">${t('Report it by email')}</a>`:''}</div>`:'';
+ $('pt').textContent=t('{service}, from {town}',{service:tr(sv.n),town:st.t})+sv.o.map((o,i)=>'. '+tr(o[0])+': '+tr(o[1][opts()[i]])).join('');
  map(P);count();save();if(focus&&$(focus))$(focus).focus({preventScroll:true});
 }
 const count=()=>{const a=[...document.querySelectorAll('.c input')];$('done').textContent=a.filter(x=>x.checked).length+'/'+a.length};
 const save=()=>{try{localStorage.setItem('szmap',JSON.stringify(st))}catch(e){}};
-const KM=540/111.2,svg=$('svg'),esc=t=>t.replace(/'/g,'&#39;'),names=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a.at(-1):a[0];
+const KM=540/111.2,svg=$('svg'),esc=t=>t.replace(/'/g,'&#39;'),names=a=>a.length>1?L2=='ss'?a.join(', '):a.slice(0,-1).join(', ')+' and '+a.at(-1):a[0];
 const MIN=3.2;
 let V,mode='all',P0=[],close=[],raf,moved=0;const ST={};
 const box=()=>{const b=svg.getBoundingClientRect();return{w:b.width||300,h:b.height||400,x:b.left,y:b.top}};
@@ -120,16 +127,16 @@ const zoom=(k,px,py)=>{const b=box(),dx=px==null?0:px-b.x-b.w/2,dy=py==null?0:py
 function map(P){P0=P;cancelAnimationFrame(raf);
  const rt=[...new Set(P.map(x=>x.town))];close=rt.filter(t=>rt.some(q=>t!=q&&dist(t,q)<75));
  $('zfit').hidden=route().length<2;
- $('zfit').textContent=close.length==2?`${names(close)}, ${Math.round(dist(...close)/KM)} km apart`:'All stops';
- $('zt').innerHTML=[...new Set([...rt,st.t])].map(t=>`<button id="zt-${slug(t)}" data-town="${esc(t)}">${t} streets</button>`).join('');
+ $('zfit').textContent=close.length==2?t('{towns}, {km} km apart',{towns:names(close),km:Math.round(dist(...close)/KM)}):t('All stops');
+ $('zt').innerHTML=[...new Set([...rt,st.t])].map(w=>`<button id="zt-${slug(w)}" data-town="${esc(w)}">${t('{town} streets',{town:w})}</button>`).join('');
  if(!$('base')){svg.innerHTML=`<clipPath id="cp"><path d="${GEO.regions.join('')}"/></clipPath><g id="base">${GEO.regions.map(d=>`<path d="${d}" fill="var(--land)"/>`).join('')}<g clip-path="url(#cp)"><path class="r2" d="${GEO.r2}"/><path class="r1" d="${GEO.r1}"/><g id="streets"></g></g>${GEO.regions.map(d=>`<path d="${d}" fill="none" stroke="var(--road)" stroke-width="1"/>`).join('')}</g><g id="over"></g>`}
  if(mode!='fit'&&mode!='t:'+st.t&&!rt.includes(mode.slice(2)))mode='all';home();over()}
 const home=()=>{V=mode=='fit'?fit(close.length?close:route()):mode=='all'?all():mode.startsWith('t:')?town(mode.slice(2)):lim(V)};
 // street files load only when the map is zoomed in over a town
-async function streets(t){if(ST[t])return;ST[t]={wait:1};$('load').textContent='Loading streets';
- try{const q=await fetch('streets/'+slug(t)+'.json');if(!q.ok)throw 0;const d=await q.json();ST[t]=d;const g=document.createElementNS('http://www.w3.org/2000/svg','g'),[x,y,w,h]=d.box;
-  g.dataset.s=t;g.innerHTML=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--land)"/>`+[3,2,1].map(k=>`<path class="r${k}" d="${d.r[k-1]}"/>`).join('');$('streets').append(g);$('load').textContent='';over()}
- catch(e){$('load').textContent='Streets did not load. Zoom out and in to retry.';setTimeout(()=>{delete ST[t];$('load').textContent=''},5000)}}
+async function streets(w0){if(ST[w0])return;ST[w0]={wait:1};$('load').textContent=t('Loading streets');
+ try{const q=await fetch('streets/'+slug(w0)+'.json');if(!q.ok)throw 0;const d=await q.json();ST[w0]=d;const g=document.createElementNS('http://www.w3.org/2000/svg','g'),[x,y,w,h]=d.box;
+  g.dataset.s=w0;g.innerHTML=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--land)"/>`+[3,2,1].map(k=>`<path class="r${k}" d="${d.r[k-1]}"/>`).join('');$('streets').append(g);$('load').textContent='';over()}
+ catch(e){$('load').textContent=t('Streets did not load. Zoom out and in to retry.');setTimeout(()=>{delete ST[w0];$('load').textContent=''},5000)}}
 function over(anim){
  const b=box(),u=V.u,W=b.w*u,H=b.h*u,vx=V.x-W/2,vy=V.y-H/2,far=maxU()/u,street=u<.075;
  svg.setAttribute('viewBox',`${vx} ${vy} ${W} ${H}`);svg.classList.toggle('in',far>1.01);svg.classList.toggle('mid',far>2.2&&!street);svg.classList.toggle('st',street);
@@ -151,7 +158,7 @@ function over(anim){
  for(const[,[x,y]]of rest)used.push([x-5*u,y-5*u,x+5*u,y+5*u]);
  if(street&&!anim)for(const t in ST)for(const[x,y]of ST[t].poi||[])if(see(x,y)&&!used.some(q=>q[4]==x&&q[5]==y))used.push([x-5*u,y-5*u,x+5*u,y+5*u,x,y]);
  for(const p of pins.sort((a,b)=>b.ex-a.ex)){if(!see(p.x,p.y,40*u))continue;const s=p.n.join(' '),w=pw(p.n),m=p.keys.length>1,hol=far>2.2&&!p.ex;
-  const q=[p.x,p.y,w/u/2+(m?8:5),15,1,21];txt+=label(names(street?p.ls.map(l=>GEO.towns[l]?l+' (town only)':l):p.ts),...q)||(m?label('Tap to separate',...q):street&&!p.ex?label('Town only',...q):'');
+  const q=[p.x,p.y,w/u/2+(m?8:5),15,1,21];txt+=label(names(street?p.ls.map(l=>GEO.towns[l]?t('{town} (town only)',{town:l}):l):p.ts),...q)||(m?label(t('Tap to separate'),...q):street&&!p.ex?label(t('Town only'),...q):'');
   dots+=`${m?`<rect x="${p.x-w/2-4*u}" y="${p.y-19*u}" width="${w+8*u}" height="${38*u}" rx="${19*u}" fill="none" stroke="var(--red)" stroke-width="${2*u}"/>`:''}<rect x="${p.x-w/2}" y="${p.y-15*u}" width="${w}" height="${30*u}" rx="${15*u}" fill="var(--${hol?'land':'red'})" stroke="var(--red)" stroke-width="${hol?3*u:0}"/><text class="n" x="${p.x}" y="${p.y+5.5*u}" font-size="${15*u}" text-anchor="middle"${hol?' style="fill:var(--red)"':''}>${s}</text>`;
   hits+=m?`<rect class="t" data-z="${p.keys.join('|')}" x="${p.x-w/2-6*u}" y="${p.y-22*u}" width="${w+12*u}" height="${44*u}" fill="transparent"/>`:street?'':`<circle class="t" data-t="${esc(p.ts[0])}" cx="${p.x}" cy="${p.y}" r="${20*u}" fill="transparent"/>`}
  for(const[t,[x,y]]of rest){const me=t==st.t;if(!street)dots+=`<circle cx="${x}" cy="${y}" r="${(me?7:4)*u}" fill="var(--${me?'red':'ink'})"/>`;txt+=label(t,x,y,me?11:8,me?15:12.5,me,me?8:6);if(!street)hits=`<circle class="t" data-t="${esc(t)}" cx="${x}" cy="${y}" r="${20*u}" fill="transparent"/>`+hits}
@@ -181,15 +188,22 @@ addEventListener('pointermove',e=>{const o=pt.get(e.pointerId);if(!o)return;cons
 for(const k of['pointerup','pointercancel'])addEventListener(k,e=>pt.delete(e.pointerId));
 svg.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 $('reset').onclick=()=>{for(const k in st.c)if(k.startsWith(st.s+'|'))delete st.c[k];draw()};
-$('copy').onclick=async e=>{const b=e.target,x=SV[st.s].n+'\n'+stops().map((p,i)=>`\n${i+1}. ${p.k}, ${p.town}\n${p.items.map(m=>`[${st.c[key(p,i,m)]?'x':' '}] ${m[0]}${m[1]?': '+E(m[1]):m[1]===null?': ask for amount':m[1]===0?': free':''}`).join('\n')}`).join('\n')+'\n\nConfirm fees and offices before you travel.';
- try{await navigator.clipboard.writeText(x);b.textContent='Copied'}catch(_){b.textContent='Copy is blocked here'}setTimeout(()=>b.textContent='Copy checklist',1800)};
-$('print').onclick=()=>print();$('print').hidden=!own;
-if(own){$('wa').hidden=$('link').hidden=false;$('link').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText(b.dataset.u);b.textContent='Link copied'}catch(_){b.textContent='Copy is blocked here'}setTimeout(()=>b.textContent='Copy link',1800)};
- if(navigator.geolocation){$('loc').hidden=false;$('loc').onclick=()=>{$('locm').textContent='Finding your nearest town';navigator.geolocation.getCurrentPosition(p=>{const[x0,y1,K,C]=GEO.p,x=(p.coords.longitude-x0)*C*K+12,y=(y1-p.coords.latitude)*K+12;
-   const[t,d]=Object.entries(GEO.towns).map(([t,q])=>[t,Math.hypot(q[0]-x,q[1]-y)/KM]).sort((a,b)=>a[1]-b[1])[0];if(d>80){$('locm').textContent='You seem to be outside Eswatini. Choose a town instead.';return}
-   st.t=t;nav();draw();$('locm').textContent=`Nearest town on this map: ${t}. Your location is not saved or sent.`},()=>{$('locm').textContent='Location is not available. Choose a town instead.'},{timeout:10000,maximumAge:60000})}}
- if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{})}
-$('nm').textContent=CONFIG.name;$('tg').textContent=CONFIG.tagline;
+$('copy').onclick=async e=>{const b=e.currentTarget,x=tr(SV[st.s].n)+'\n'+stops().map((p,i)=>`\n${i+1}. ${tr(p.k)}, ${p.town}\n${p.items.map(m=>`[${st.c[key(p,i,m)]?'x':' '}] ${tr(m[0])}${m[1]?': '+E(m[1]):m[1]===null?': '+t('ask for amount'):m[1]===0?': '+t('Free'):''}`).join('\n')}`).join('\n')+'\n\n'+t('Confirm fees and offices before you travel.');say(b,'Copy checklist','Copied',x)};
+const say=async(b,was,done,x)=>{try{await navigator.clipboard.writeText(x);b.textContent=t(done)}catch(_){b.textContent=t('Copy is blocked here')}setTimeout(()=>b.textContent=t(was),1800)};
 addEventListener('hashchange',()=>{if(hs())draw()});
+$('print').onclick=()=>print();$('print').hidden=!own;
+if(own){$('wa').hidden=$('link').hidden=false;$('link').onclick=e=>say(e.currentTarget,'Copy link','Link copied',e.currentTarget.dataset.u);
+ if(navigator.geolocation){$('loc').hidden=false;$('loc').onclick=()=>{const m=(s,v)=>$('locm').textContent=t(s,v);m('Finding your nearest town');navigator.geolocation.getCurrentPosition(p=>{const[x0,y1,K,C]=GEO.p,x=(p.coords.longitude-x0)*C*K+12,y=(y1-p.coords.latitude)*K+12;
+   const[w,d]=Object.entries(GEO.towns).map(([w,q])=>[w,Math.hypot(q[0]-x,q[1]-y)/KM]).sort((a,b)=>a[1]-b[1])[0];if(d>80)return m('You seem to be outside Eswatini. Choose a town instead.');
+   st.t=w;nav();draw();m('Nearest town on this map: {town}. Your location is not saved or sent.',{town:w})},()=>m('Location is not available. Choose a town instead.'),{timeout:10000,maximumAge:60000})}}
+ if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{})}
+const ask=new URLSearchParams(location.search).get('lang'),canSs=CONFIG.siswati||!own||ask=='ss';
+const speak=l=>{L2=canSs&&l=='ss'?'ss':'en';if(canSs)st.l=L2;document.documentElement.lang=L2;STAT.forEach(([e,s])=>e.textContent=t(s));
+ $('zin').ariaLabel=t('Zoom in');$('zout').ariaLabel=t('Zoom out');$('locm').textContent='';
+ $('l-en').ariaPressed=L2=='en';$('l-ss').ariaPressed=L2=='ss';$('tg').textContent=t(CONFIG.tagline);
+ $('draft').hidden=L2!='ss'||!!CONFIG.siswati;$('draft').textContent=t('Draft translation. If something is unclear, check the English.')};
+$('lang').hidden=!canSs;$('l-en').onclick=()=>{speak('en');draw()};$('l-ss').onclick=()=>{speak('ss');draw()};speak(ask||st.l);
+$('nm').textContent=CONFIG.name;
+
 draw();const sized=new ResizeObserver(()=>{cancelAnimationFrame(raf);home();over()});sized.observe(svg);
 }</script></body></html>

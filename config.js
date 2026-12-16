@@ -2,6 +2,9 @@
 const CONFIG={
  name:'Indlela',
  tagline:'Find your way through Eswatini paperwork',
+ // siSwati: false keeps the language switch hidden until the translation is checked.
+ // It can still be previewed by adding ?lang=ss to the site address. Set to true to show it to everyone.
+ siswati:false,
  // Public contact for "Report a change". Leave empty to hide that option.
  whatsapp:'', // digits only with country code, for example '26876000000'
  email:''

@@ -13,6 +13,7 @@ Independent project. Not a government website. Confirm fees and offices before y
 | `index.html` | The page: layout and map code |
 | `config.js` | App name, tagline and contact details for "Report a change" |
 | `services.js` | Services, documents, fees, warnings and sources. **Edit this one to update information** |
+| `siswati.js` | siSwati text. Correct the right-hand side of any line |
 | `geo.js` | Country outline, main roads, towns and building pins (generated) |
 | `streets/` | Streets for each town, loaded on zoom (generated) |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Offline use and "add to home screen" |
@@ -30,6 +31,12 @@ Independent project. Not a government website. Confirm fees and offices before y
 3. Update `CHECKED` at the top of the file, then commit. GitHub Pages republishes by itself.
 
 Some fees depend on the options chosen, such as `[150,300,500][z]`: those are the 32, 48 and 64 page prices in order.
+
+## siSwati
+
+All siSwati text is in `siswati.js`, with the English on the left and the siSwati on the right. Correct the right-hand side only. The language switch is hidden from the public until the translation is checked: preview it by adding `?lang=ss` to the site address, then set `siswati:true` in `config.js` to show it to everyone.
+
+If you change English text in `services.js`, change the matching line in `siswati.js` too. `node tools/check.mjs` lists anything missing and any fee or date that differs.
 
 ## Mark a service as confirmed
 

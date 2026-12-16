@@ -36,7 +36,7 @@ For every office, note: **name, Google Maps pin, opening hours, payment methods,
 **Driving licences**
 - [ ] Learner's: E25 form, E40 licence. Full: E45 or E55 form, E75 licence
 - [ ] Which police stations run the road sign test, and when?
-- [ ] Which of the two buildings mapped as Mbabane Police Station handles it?
+- [x] Mbabane Police Station is on Sozisa Road
 - [ ] Where is the driving test held?
 
 **Company registration**

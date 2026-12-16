@@ -23,7 +23,7 @@ inb=lambda r:True
 geo=dict(p=[x0,y1,K,C],w=round((x1-x0)*C*K+24),h=round((y1-y0)*K+24),regions=[path(f['geometry']['coordinates'][0],1)+'Z' for f in g['features']],r1=merge(1,60),r2=merge(2,120),towns={k:pr(v) for k,v in T.items()},more={k:pr(v) for k,v in MORE.items()})
 # numbered pins: only where the map names one clear match in that town
 P={(k+str(i)):(x,y) for k,i,x,y,t in d['poi']}
-B={'Mbabane':{'post':('w162142435','Post office'),'hq':('w393275854','Home Affairs building'),'hosp':('w393402376','Mbabane Government Hospital')},
+B={'Mbabane':{'police':('w224389002','Mbabane Police Station'),'post':('w162142435','Post office'),'hq':('w393275854','Home Affairs building'),'hosp':('w393402376','Mbabane Government Hospital')},
 'Manzini':{'police':('n2640804079','Manzini Police Station'),'hosp':('w258822222','RFM Hospital')},
 'Matsapha':{'police':('n1405223022','Matsapha Police Station')},
 "Pigg's Peak":{'police':('n5232606023',"Pigg's Peak Police Station"),'hosp':('w784172517',"Pigg's Peak Hospital")},
@@ -33,7 +33,7 @@ B={'Mbabane':{'post':('w162142435','Post office'),'hq':('w393275854','Home Affai
 'Hlatikhulu':{'hosp':('w784172762','Hlatikhulu General Hospital')},
 'Hluti':{'police':('w1182661407','Hluti Police Station'),'post':('w394935381','Post office')}}
 geo['b']={t:{k:[*pr(P[i],3),n,round(P[i][1],6),round(P[i][0],6)] for k,(i,n) in v.items()} for t,v in B.items()}
-used={i for v in B.values() for i,_ in v.values()};os.makedirs('streets',exist_ok=True);tot=0
+used={i for v in B.values() for i,_ in v.values()}|{'w415676264'};os.makedirs('streets',exist_ok=True);tot=0
 for t,c in T.items():
     R={'Mbabane':6000,'Manzini':6500,'Matsapha':6500}.get(t,3500);dx=R/111200/C;dy=R/111200;bb=box(c[0]-dx,c[1]-dy,c[0]+dx,c[1]+dy)
     out={1:'',2:'',3:''};lab={}

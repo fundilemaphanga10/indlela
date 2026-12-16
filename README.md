@@ -1,6 +1,6 @@
-# Indlela
+# Indlela Eswatini
 
-Find your way through Eswatini paperwork: a map and checklist that shows which offices to visit in Eswatini, in what order, with the documents and fees for each.
+Find your way through the paperwork: a map and checklist that shows which offices to visit in Eswatini, in what order, with the documents and fees for each.
 
 **Site:** https://fundilemaphanga10.github.io/indlela/
 

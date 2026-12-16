@@ -3,6 +3,8 @@
 Newest first. Only changes to services, fees, documents and offices.
 
 ## 16 December 2026
+- Full name is now Indlela Eswatini. Not connected to Indlela, the health research unit in South Africa.
+- The notice that this is not a government website is larger and at the top of every page, print and shared message.
 - Payments: post offices in all 13 towns on the map take government payments, since 20 October 2025. The guide used to send people to revenue offices. Source: Eswatini Financial Times, 22 October 2025.
 - Added: late birth registration, marriage, death, certificate copies, change of vehicle ownership, registering a car bought abroad, replacing a Blue Book, tax number (TIN).
 - Each service now shows when it was last checked and when the next check is due.

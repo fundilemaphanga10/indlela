@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Indlela: Eswatini paperwork map</title>
-<meta name="claude:search" content="Indlela is an interactive map and checklist for getting government paperwork done in Eswatini. Pick a service and your nearest town to see which offices to visit in order, the documents to bring and the fees to pay, with a tick-off list. Yellow map field with a red numbered route; the map zooms and pans, and town buttons open a street-level view. Also: government services guide, licence and passport checklist, office finder.">
+<title>Indlela Eswatini: paperwork map</title>
+<meta name="claude:search" content="Indlela Eswatini is an interactive map and checklist for getting government paperwork done in Eswatini. Pick a service and your nearest town to see which offices to visit in order, the documents to bring and the fees to pay, with a tick-off list. Yellow map field with a red numbered route; the map zooms and pans, and town buttons open a street-level view. Also: government services guide, licence and passport checklist, office finder.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="theme-color" content="#f4c531">
@@ -12,7 +12,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:title" content="Indlela: Eswatini paperwork map">
+<meta property="og:title" content="Indlela Eswatini: paperwork map">
 <meta property="og:description" content="Which offices to visit, in what order, with documents and fees.">
 <meta name="description" content="Which offices to visit in Eswatini, in what order, with the documents and fees for each. Independent guide, not a government website.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f4c531'/%3E%3Cpath d='M16 27s-8-8-8-14a8 8 0 0116 0c0 6-8 14-8 14z' fill='%23b3122d'/%3E%3Ccircle cx='16' cy='13' r='3' fill='%23fff'/%3E%3C/svg%3E">
@@ -41,7 +41,7 @@ svg path{vector-effect:non-scaling-stroke}svg{touch-action:pan-y;user-select:non
 </style>
 <div class="note"><p><strong data-t>This is not a government website.</strong> <span data-t>Independent guide. Confirm fees and offices before you travel.</span></p><div id="lang" role="group" aria-label="Language" hidden><button id="l-en" lang="en">English</button><button id="l-ss" lang="ss">siSwati</button></div></div>
 <p id="draft" hidden></p>
-<main><section class="map" aria-label="Map"><div class="hd"><h1 id="nm">Indlela</h1><p id="tg">Find your way through Eswatini paperwork</p></div>
+<main><section class="map" aria-label="Map"><div class="hd"><h1 id="nm">Indlela Eswatini</h1><p id="tg">Find your way through the paperwork</p></div>
 <div class="mb"><div class="mw"><svg id="svg" viewBox="0 0 600 800" role="img" aria-label="Map of Eswatini with your stops numbered in order"></svg><span id="load" role="status"></span><div class="pm"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button></div></div>
 <div class="z"><button id="zfit">Zoom to stops</button><span id="zt"></span><button id="zall" data-t>Whole country</button></div>
 <p><span data-t>Solid pins are on the building. Outlined pins mark only the town. Dashed lines show the order of stops, not a route to follow. Map data</span> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>.</p></div></section>

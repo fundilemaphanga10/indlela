@@ -10,7 +10,7 @@ const SS={
 "This is not a government website.":"Lena akusiyo iwebhusayithi yahulumende.",
 "Independent guide. Confirm fees and offices before you travel.":"Le yi-guide letimele. Cinisekisa ema-fees nemahhovisi ngaphambi kwekutsi uhambe.",
 "Draft translation. If something is unclear, check the English.":"Le yi-draft. Nangabe kukhona lokungacaci, buka i-English.",
-"Find your way through Eswatini paperwork":"Tfola indlela yakho kuma-paperwork aseSwatini",
+"Find your way through the paperwork":"Tfola indlela yakho kuma-paperwork",
 "What do you need to do?":"Yini lofuna kuyenta?",
 "Nearest town":"Lidolobha lelisedvute",
 "Use my location":"Sebentisa i-location yami",

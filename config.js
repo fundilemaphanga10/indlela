@@ -1,7 +1,7 @@
 // EDIT THIS FILE to change the app's name and contact details.
 const CONFIG={
- name:'Indlela',
- tagline:'Find your way through Eswatini paperwork',
+ name:'Indlela Eswatini',
+ tagline:'Find your way through the paperwork',
  // siSwati: false keeps the language switch hidden until the translation is checked.
  // It can still be previewed by adding ?lang=ss to the site address. Set to true to show it to everyone.
  siswati:false,

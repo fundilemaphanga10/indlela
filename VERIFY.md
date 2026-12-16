@@ -10,7 +10,8 @@ For every office, note: **name, Google Maps pin, opening hours, payment methods,
 - [ ] First ID within 3 months is free. When do the 3 months start?
 - [ ] Fee for a first ID after 3 months
 - [ ] Lost card E300, correction E300
-- [ ] Is a police report needed for a lost card?
+- [ ] Lost card: is a police report needed, or is an affidavit enough? Any charge?
+- [ ] Destroyed card: is an affidavit needed? Must the old card be handed in?
 - [ ] Is a graded tax certificate still required?
 - [ ] Where to pay: post office or revenue office? Pay before or after applying?
 - [ ] Which centres are open, and is there a daily limit?

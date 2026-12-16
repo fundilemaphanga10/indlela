@@ -7,7 +7,8 @@
 // Words in {curly brackets} are filled in by the page: keep them.
 const SS={
 // Page
-"Independent guide, not a government website. Confirm fees and offices before you travel.":"Le yi-guide letimele, akusiyo iwebhusayithi yahulumende. Cinisekisa ema-fees nemahhovisi ngaphambi kwekutsi uhambe.",
+"This is not a government website.":"Lena akusiyo iwebhusayithi yahulumende.",
+"Independent guide. Confirm fees and offices before you travel.":"Le yi-guide letimele. Cinisekisa ema-fees nemahhovisi ngaphambi kwekutsi uhambe.",
 "Draft translation. If something is unclear, check the English.":"Le yi-draft. Nangabe kukhona lokungacaci, buka i-English.",
 "Find your way through Eswatini paperwork":"Tfola indlela yakho kuma-paperwork aseSwatini",
 "What do you need to do?":"Yini lofuna kuyenta?",

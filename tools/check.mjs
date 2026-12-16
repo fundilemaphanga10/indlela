@@ -2,11 +2,12 @@
 // Opens every service with every combination of options and looks for mistakes.
 import fs from 'node:fs';
 const read=f=>fs.readFileSync(new URL('../'+f,import.meta.url),'utf8');
-const {SV,S,GEO,CONFIG,CHECKED,SS}=new Function(read('config.js')+read('geo.js')+read('services.js')+read('siswati.js')+';return{SV,S,GEO,CONFIG,CHECKED,SS}')();
+const {SV,S,GEO,CONFIG,CATS,SS}=new Function(read('config.js')+read('geo.js')+read('services.js')+read('siswati.js')+';return{SV,S,GEO,CONFIG,CATS,SS}')();
 const bad=[];let n=0;const todo={};
-const said=new Set([CHECKED,CONFIG.tagline]),say=s=>s&&(SS[s]?said.add(s):s.split(/(?<=[.?!]) /).forEach(x=>said.add(x)));
+const said=new Set([...CATS,CONFIG.tagline]),say=s=>s&&(SS[s]?said.add(s):s.split(/(?<=[.?!]) /).forEach(x=>said.add(x)));
 const combos=o=>o.reduce((a,[,c])=>a.flatMap(x=>c.map((_,i)=>[...x,i])),[[]]);
 for(const[k,v]of Object.entries(SV)){
+ if(!CATS[v.cat])bad.push(k+': unknown group');if(!/^\d{4}-\d\d-\d\d$/.test(v.on)||isNaN(new Date(v.on))||new Date(v.on)>new Date(Date.now()+864e5))bad.push(k+': "on" must be a past date like 2026-12-16');
  say(v.n);say(v.online);for(const[l,c]of v.o){say(l);c.forEach(say)}
  for(const s of v.s)if(!S[s])bad.push(`${k}: unknown source "${s}"`);
  for(const c of combos(v.o)){n++;
@@ -21,7 +22,7 @@ const marks=s=>(s.match(/\{\w+\}|\d+(?:,\d{3})*/g)||[]).sort().join(' ');
 const miss=[...said].filter(s=>!SS[s]);if(miss.length)console.log('No siSwati yet (shows in English):\n  '+miss.join('\n  '));
 for(const[e,s]of Object.entries(SS))if(marks(e)!==marks(s))bad.push('siSwati numbers do not match the English: '+e);
 for(const t in GEO.towns)if(!fs.existsSync(new URL('../streets/'+t.toLowerCase().replace(/[^a-z]/g,'')+'.json',import.meta.url)))bad.push('No street file for '+t);
-console.log(`${CONFIG.name}: ${Object.keys(SV).length} services, ${n} combinations, checked online ${CHECKED}`);
+console.log(`${CONFIG.name}: ${Object.keys(SV).length} services, ${n} combinations`);
 console.log(`siSwati: ${said.size-miss.length} of ${said.size} phrases, ${CONFIG.siswati?'shown to everyone':'hidden until checked'}`);
 console.log('Not yet confirmed by an office:',Object.values(SV).filter(v=>!v.ok).map(v=>v.n).join('; ')||'none');
 for(const[k,v]of Object.entries(todo))console.log('Fee to find out:',k,'-',[...v].join(', '));

@@ -11,13 +11,16 @@ Independent project. Not a government website. Confirm fees and offices before y
 | File | What it is |
 |---|---|
 | `index.html` | The page: layout and map code |
-| `config.js` | App name, tagline and contact details for "Report a change" |
+| `config.js` | App name, tagline, contact details for "Report a change", and how many days before a service is due for checking |
 | `services.js` | Services, documents, fees, warnings and sources. **Edit this one to update information** |
 | `siswati.js` | siSwati text. Correct the right-hand side of any line |
 | `geo.js` | Country outline, main roads, towns and building pins (generated) |
 | `streets/` | Streets for each town, loaded on zoom (generated) |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Offline use and "add to home screen" |
+| `UPKEEP.md` | How the guide is kept right: weekly checks, what counts as proof, handling reports |
+| `CHANGES.md` | What has changed, newest first |
 | `VERIFY.md` | What still needs confirming with each office |
+| `.github/workflows/` | Automatic checks: on every change, and every Monday |
 | `tools/` | Checks, and scripts that rebuild the map data |
 
 ## Change a fee or document
@@ -28,7 +31,7 @@ Independent project. Not a government website. Confirm fees and offices before y
    - `['Replacement ID card fee', 300]` is a fee in emalangeni
    - `['Fee name', 0]` shows "Free"
    - `['Fee name', null]` shows "Ask"
-3. Update `CHECKED` at the top of the file, then commit. GitHub Pages republishes by itself.
+3. Set `on` for that service to today's date, if you checked its sources, then commit. GitHub Pages republishes by itself.
 
 Some fees depend on the options chosen, such as `[150,300,500][z]`: those are the 32, 48 and 64 page prices in order.
 
@@ -46,7 +49,7 @@ In `services.js`, fill in `ok` for that service with who confirmed it and when, 
 
     node tools/check.mjs
 
-It opens every service with every option, reports errors, and lists fees still to find out.
+It opens every service with every option, reports errors, and lists fees still to find out. GitHub also runs it on every change.
 
 ## Run it on your computer
 

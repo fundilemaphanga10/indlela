@@ -25,6 +25,8 @@ For every office, note: **name, Google Maps pin, opening hours, payment methods,
 **Payments**
 - [ ] Which revenue offices are still open?
 - [ ] Which Manzini post office takes government payments? Two are mapped
+- [ ] Do post offices also hand out driving licence and vehicle forms, and the licences themselves?
+- [ ] Opening hours, and whether they take cash, card and mobile money
 
 ## Then
 
@@ -50,3 +52,23 @@ For every office, note: **name, Google Maps pin, opening hours, payment methods,
 
 **GIYH (giyh.gov.sz)**
 - [ ] Which of the linked services work today?
+
+## Added December 2026
+
+**Home Affairs: births, marriages, deaths**
+- [ ] Which offices do civil registration? The map uses the list of ID centres
+- [ ] Late birth fees: E50, E100 and E150. Is it E300 from age 16?
+- [ ] Marriage E150 (civil banns, and Swazi law and custom). Late fees for civil marriages
+- [ ] Copies: birth E50, marriage E300, death E150. What documents do they need?
+- [ ] Are late registration and copies paid before or after the visit?
+
+**Vehicles**
+- [ ] Where are roadworthiness tests done, and what do they cost?
+- [ ] Which police stations do vehicle clearance?
+- [ ] Is the E50 clearance fee paid at the post office before going to the police?
+- [ ] Can a car be registered outside Mbabane? Registration fee by type of vehicle
+- [ ] Which forms does a new South African car need?
+
+**Eswatini Revenue Service**
+- [ ] Street address of each service centre
+- [ ] Documents an employed person needs for a TIN

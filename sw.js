@@ -1,6 +1,6 @@
 // Offline support. Page and service details: newest copy first, saved copy if offline.
 // Streets and map data: saved copy first. Change V after rebuilding the map data.
-const V='map-2',CORE=['./','index.html','config.js','services.js','siswati.js','geo.js','manifest.webmanifest','icons/icon-192.png'];
+const V='map-3',CORE=['./','index.html','config.js','services.js','siswati.js','geo.js','manifest.webmanifest','icons/icon-192.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('map-')&&n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

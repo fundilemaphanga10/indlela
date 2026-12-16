@@ -7,5 +7,9 @@ const CONFIG={
  siswati:false,
  // Public contact for "Report a change". Leave empty to hide that option.
  whatsapp:'', // digits only with country code, for example '26876000000'
- email:''
+ email:'',
+ // Where the project lives. Used for "Report on GitHub" and the list of changes.
+ repo:'https://github.com/fundilemaphanga10/indlela',
+ // How many days a service can go before its details are due for checking again.
+ reviewDays:90
 };

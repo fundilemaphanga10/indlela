@@ -1,0 +1,17 @@
+name: Weekly upkeep check
+on:
+  schedule:
+    - cron: '17 6 * * 1' # Mondays, 08:17 in Eswatini
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  upkeep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tools/upkeep.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}

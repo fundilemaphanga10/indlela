@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Indlela: Eswatini paperwork map</title>
+<meta name="claude:search" content="Indlela is an interactive map and checklist for getting government paperwork done in Eswatini. Pick a service and your nearest town to see which offices to visit in order, the documents to bring and the fees to pay, with a tick-off list. Yellow map field with a red numbered route; the map zooms and pans, and town buttons open a street-level view. Also: government services guide, licence and passport checklist, office finder.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#f4c531">
+<link rel="canonical" href="https://fundilemaphanga10.github.io/indlela/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fundilemaphanga10.github.io/indlela/">
+<meta property="og:image" content="https://fundilemaphanga10.github.io/indlela/icons/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Indlela: Eswatini paperwork map">
+<meta property="og:description" content="Which offices to visit, in what order, with documents and fees.">
+<meta name="description" content="Which offices to visit in Eswatini, in what order, with the documents and fees for each. Independent guide, not a government website.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f4c531'/%3E%3Cpath d='M16 27s-8-8-8-14a8 8 0 0116 0c0 6-8 14-8 14z' fill='%23b3122d'/%3E%3Ccircle cx='16' cy='13' r='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15161d);--ink:light-dark(#1b1d2b,#f1f0ea);--mute:light-dark(#555869,#b3b4c0);--line:light-dark(#d9d9de,#393b49);--field:light-dark(#f4c531,#3b300b);--land:light-dark(#fffdf4,#22232d);--road:light-dark(#cfc6a4,#4a4b58);--red:light-dark(#b3122d,#ff6b7d);--on:light-dark(#fff,#1b1d2b);--warn:light-dark(#fff1c2,#3a310f);--link:light-dark(#24449c,#9db5ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul{margin:0}h1,h2,h3{line-height:1.12;font-weight:800;text-wrap:balance}a{color:var(--link)}
+button,select{font:inherit;color:inherit;min-height:44px}:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.note{background:var(--ink);color:var(--bg);padding:8px max(16px,3vw);font-size:14px}
+main{display:grid;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.mb{flex:1;min-height:0;display:flex;flex-direction:column}.map{grid-row:1/3;align-self:start;background:var(--field);position:sticky;top:0;height:calc(100vh - 38px);max-height:940px;padding:24px max(16px,3vw) 12px;display:flex;flex-direction:column}
+.map h1{font-size:clamp(32px,3.4vw,46px)}.mw{position:relative;flex:1;min-height:0;margin-top:8px}.map svg{position:absolute;inset:0;width:100%;height:100%}.pm{position:absolute;right:8px;top:8px;display:grid;gap:6px}
+.map p{font-size:13px}.map #tg{font-size:17px;font-weight:600;margin-top:2px}
+svg text{font-family:Overpass,sans-serif;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-linejoin:round}
+svg .t{cursor:pointer}svg .n{fill:var(--on);stroke:none;font-weight:800}
+svg path{vector-effect:non-scaling-stroke}svg{touch-action:pan-y;user-select:none;-webkit-user-select:none}svg.in{touch-action:none;cursor:grab}.r1,.r2,.r3{fill:none;stroke:var(--road);stroke-linecap:round;stroke-linejoin:round}.r1{stroke-width:2.2}.r2{stroke-width:0}.mid{--road:light-dark(#b5a878,#686a7a)}.mid .r1{stroke-width:4.5}.mid .r2{stroke-width:2.4}.mid .r3{stroke-width:1}.st .r1{stroke-width:7}.st .r2{stroke-width:5}.st .r3{stroke-width:2.6}#load{position:absolute;left:8px;top:8px;background:var(--bg);padding:4px 10px;border-radius:6px;font-size:14px}#load:empty{display:none}.osm{font-size:13px;margin-top:4px}
+.z{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}#zt{display:contents}.z button,.pm button{background:var(--bg);border:2px solid var(--ink);border-radius:6px;padding:0 12px;font-weight:600;font-size:15px;line-height:1.2;cursor:pointer;min-width:44px}.z button:disabled,.pm button:disabled{opacity:.45;cursor:default}#zfit{background:var(--ink);color:var(--bg)}#zin,#zout{font-size:22px;padding:0}
+
+</style>
+<p class="note">Independent guide, not a government website. Confirm fees and offices before you travel.</p>
+<main><section class="map" aria-label="Map"><div class="hd"><h1 id="nm">Indlela</h1><p id="tg">Find your way through Eswatini paperwork</p></div>
+<div class="mb"><div class="mw"><svg id="svg" viewBox="0 0 600 800" role="img" aria-label="Map of Eswatini with your stops numbered in order"></svg><span id="load" role="status"></span><div class="pm"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button></div></div>
+<div class="z"><button id="zfit">Zoom to stops</button><span id="zt"></span><button id="zall">Whole country</button></div>
+<p>Solid pins are on the building. Outlined pins mark only the town. Dashed lines show the order of stops, not a route to follow. Map data <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>.</p></div></section>
+<style>
+.top{padding:24px max(16px,3vw) 0;max-width:760px}.plan{padding:0 max(16px,3vw) 48px;max-width:760px}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label.f{display:grid;gap:4px;font-size:14px;font-weight:600}
+select{width:100%;font-size:16px;background:var(--bg);border:2px solid var(--ink);border-radius:6px;padding:0 10px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:2px solid var(--ink);margin:22px 0;padding:14px 0;gap:12px}
+.sum b{display:block;font-size:clamp(24px,3vw,34px);line-height:1.1;font-weight:800}.sum span{font-size:14px;color:var(--mute)}
+.stop{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:22px 0;border-bottom:1px solid var(--line)}
+.stop>i{font-style:normal;font-weight:800;font-size:19px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:var(--on)}
+.stop h3{font-size:21px}.stop .w{color:var(--mute);margin-bottom:8px}.stop .d{margin-bottom:6px}
+.c{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;padding:9px 0;min-height:44px;align-items:start;cursor:pointer}
+.c input{width:22px;height:22px;margin:1px 0;accent-color:var(--red)}.c:has(:checked) span{color:var(--mute);text-decoration:line-through}.c b{white-space:nowrap}
+.warn{background:var(--warn);padding:10px 12px;border-radius:6px;font-size:15px;margin-top:8px}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.act button{border:2px solid var(--ink);background:none;border-radius:6px;padding:0 16px;font-weight:600;cursor:pointer}.act button:first-child{background:var(--ink);color:var(--bg)}
+.act a.btn,#rep a{display:inline-flex;align-items:center;min-height:44px;border:2px solid var(--ink);border-radius:6px;padding:0 16px;font-weight:600;color:inherit;text-decoration:none}.act [hidden],.loc [hidden]{display:none!important}#rep:empty{display:none}#rep p{margin-bottom:8px}
+.loc{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:14px}.loc button{border:0;background:none;padding:0;color:var(--link);text-decoration:underline;cursor:pointer}
+#ok{font-size:15px;font-weight:600}#ok.no{font-weight:400;color:var(--mute)}.on{border:2px solid var(--link);border-radius:6px;padding:12px 14px;margin-top:14px;font-size:15px}.on h2{font-size:17px;margin-bottom:4px}
+@media(max-width:820px){main{display:flex;flex-direction:column}.map{display:contents}.hd,.mb,.top{background:var(--field);max-width:none}.hd{order:1;padding:18px 16px 0}.top{order:2;padding:14px 16px 6px}.mb{order:3;padding:0 16px 14px;flex:none}.plan{order:4}.top .pick{gap:10px}.top .loc button{color:inherit}.mw{height:400px;flex:none}}
+#pt{display:none}
+@media print{#pt{display:block}.map,.note,.act,.pick,.loc,#rep,.src{display:none!important}main{display:block}.plan{max-width:none;padding:0}.stop{break-inside:avoid;padding:12px 0}}
+.src h2{font-size:21px;margin:26px 0 8px}.src li{margin:6px 0}.src ul{padding-left:20px}
+@media(max-width:480px){.pick{grid-template-columns:minmax(0,1fr)}.sum span{font-size:13px}}
+</style>
+<section class="top"><noscript><p class="warn">This guide needs JavaScript turned on.</p></noscript><div class="pick" id="pick"></div><div class="loc"><button id="loc" hidden>Use my location</button><span id="locm" role="status"></span></div></section>
+<section class="plan"><h2 id="pt"></h2><div class="sum" id="sum" aria-live="polite"></div><p id="ok"></p><div id="online"></div><div id="stops"></div>
+<div class="act"><button id="copy">Copy checklist</button><button id="print">Print</button><button id="reset">Clear ticks</button><a id="wa" class="btn" target="_blank" rel="noopener" hidden>Share on WhatsApp</a><button id="link" hidden>Copy link</button></div><div id="rep"></div><div class="src" id="src"></div></section></main>
+<script src="config.js"></script>
+<script src="geo.js"></script>
+<script src="services.js"></script>
+<script>{
+const $=i=>document.getElementById(i);
+let st={s:'travel',o:{},t:'Siteki',c:{}};try{const j=JSON.parse(localStorage.getItem('szmap'));if(j&&SV[j.s]&&GEO.towns[j.t])st=j}catch(e){}
+const slug=t=>t.toLowerCase().replace(/[^a-z]/g,''),own=self===top;
+const hs=()=>{const[h,w]=location.hash.slice(1).split('-');if(!Object.hasOwn(SV,h))return;st.s=h;const t=Object.keys(GEO.towns).find(t=>slug(t)==w);if(t)st.t=t;return 1};hs();
+const tag=()=>st.s+'-'+slug(st.t);
+const dist=(a,b)=>Math.hypot(GEO.towns[a][0]-GEO.towns[b][0],GEO.towns[a][1]-GEO.towns[b][1]);
+const near=l=>l=='near'?st.t:[...l].sort((a,b)=>dist(st.t,a)-dist(st.t,b))[0];
+const opts=()=>SV[st.s].o.map((_,i)=>(st.o[st.s]||[])[i]||0);
+const stops=()=>SV[st.s].f(opts()).map(x=>{const town=near(x.at),p=x.b&&(!x.bt||x.bt.includes(town))&&GEO.b[town]?.[x.b];return{...x,town,p}});
+const E=n=>'E'+n.toLocaleString('en-GB');
+const key=(x,i,m)=>[st.s,x.k,i,m[0]].join('|');
+const sel=(id,l,a,v)=>`<label class="f" for="${id}">${l}<select id="${id}">${a.map(([k,t])=>`<option value="${k}"${k==v?' selected':''}>${t}</option>`).join('')}</select></label>`;
+function draw(){
+ const P=stops(),sv=SV[st.s],all=P.flatMap(x=>x.items),fee=all.reduce((a,m)=>a+(m[1]||0),0),unk=all.some(m=>m[1]===null);
+ const focus=document.activeElement?.id;
+ $('pick').innerHTML=sel('svc','What do you need to do?',Object.entries(SV).map(([k,v])=>[k,v.n]),st.s)+sel('town','Nearest town',Object.keys(GEO.towns).sort().map(t=>[t,t]),st.t)+sv.o.map((o,i)=>sel('o'+i,o[0],o[1].map((t,j)=>[j,t]),opts()[i])).join('');
+ const tn=new Set(P.map(x=>x.town)).size;
+ $('sum').innerHTML=`<div><b>${P.length}</b><span>stop${P.length>1?'s':''} in ${tn} town${tn>1?'s':''}</span></div><div><b>${fee?E(fee):unk?'Ask':'Free'}</b><span>${fee?(unk?'plus fees not confirmed':'published fees'):unk?'fee not confirmed':'no published fee to pay'}</span></div><div><b id="done"></b><span>items ticked</span></div>`;
+ $('stops').innerHTML=P.map((x,i)=>`<article class="stop"><i>${i+1}</i><div><h3>${x.k}</h3><p class="w">${x.at=='near'?'In or near ':''}${x.town}${x.place?'. '+x.place:''}. <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.p?x.p[3]+','+x.p[4]:x.q+' '+x.town+' Eswatini')}">Open in Google Maps</a><br>${x.p?'Pinned on the map: '+x.p[2]+'.':'Exact building not mapped yet.'}</p><p class="d">${x.d}</p>${x.items.map((m,j)=>`<label class="c"><input type="checkbox" id="c${i}-${j}" data-k="${encodeURIComponent(key(x,i,m))}"${st.c[key(x,i,m)]?' checked':''}><span>${m[0]}</span><b>${m.length>1?(m[1]===null?'Ask':m[1]?E(m[1]):'Free'):''}</b></label>`).join('')}${x.warn?`<p class="warn">${x.warn}</p>`:''}</div></article>`).join('');
+ $('src').innerHTML=`<h2>Where this comes from</h2><ul>${sv.s.map(k=>`<li><a target="_blank" rel="noopener" href="${S[k][1]}">${S[k][0]}</a></li>`).join('')}</ul><p>Building pins come from OpenStreetMap, data of 15 December 2026. Other details checked online on ${CHECKED}. Where the source does not set out the order of visits, it has been worked out from what each office asks for.</p>`;
+ $('ok').className=sv.ok?'':'no';$('ok').textContent=sv.ok?'Confirmed by '+sv.ok+'.':'Checked online only. No office has confirmed these details yet.';
+ $('online').innerHTML=`<div class="on"><h2>Can I do this online?</h2><p>${sv.online?`Partly. The government\u2019s GIYH platform lists: ${sv.online} It needs a login, and this guide has not tested it. <a href="${GIYH}" target="_blank" rel="noopener">Open GIYH</a>`:'No online option was found for this service.'}</p></div>`;
+ const url=location.origin+location.pathname+'#'+tag(),msg=sv.n+' in Eswatini: offices, documents and fees. '+url;$('wa').href='https://wa.me/?text='+encodeURIComponent(msg);$('link').dataset.u=url;
+ const rt='Change to report for '+sv.n+' ('+st.t+'): ',W=CONFIG.whatsapp,M=CONFIG.email;$('rep').innerHTML=W||M?`<p>Is a fee, document or office wrong?</p><div class="act" style="margin-top:0">${W?`<a target="_blank" rel="noopener" href="https://wa.me/${W}?text=${encodeURIComponent(rt)}">Report it on WhatsApp</a>`:''}${M?`<a href="mailto:${M}?subject=${encodeURIComponent(rt)}">Report it by email</a>`:''}</div>`:'';
+ $('pt').textContent=sv.n+', from '+st.t+sv.o.map((o,i)=>'. '+o[0]+': '+o[1][opts()[i]]).join('');
+ map(P);count();save();if(focus&&$(focus))$(focus).focus({preventScroll:true});
+}
+const count=()=>{const a=[...document.querySelectorAll('.c input')];$('done').textContent=a.filter(x=>x.checked).length+'/'+a.length};
+const save=()=>{try{localStorage.setItem('szmap',JSON.stringify(st))}catch(e){}};
+const KM=540/111.2,svg=$('svg'),esc=t=>t.replace(/'/g,'&#39;'),names=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a.at(-1):a[0];
+const MIN=3.2;
+let V,mode='all',P0=[],close=[],raf,moved=0;const ST={};
+const box=()=>{const b=svg.getBoundingClientRect();return{w:b.width||300,h:b.height||400,x:b.left,y:b.top}};
+const maxU=()=>{const b=box();return Math.max(GEO.w/b.w,GEO.h/b.h)},minU=()=>{const b=box();return MIN/Math.min(b.w,b.h)};
+// a view is a centre point plus u, the map units per screen pixel
+const all=()=>({x:GEO.w/2,y:GEO.h/2,u:maxU()});
+const lim=v=>{const m=maxU(),u=Math.min(m,Math.max(minU(),v.u));if(u>=m*.999)return all();const c=(p,n)=>Math.min(n,Math.max(0,p));return{x:c(v.x,GEO.w),y:c(v.y,GEO.h),u}};
+const fitP=(p,min)=>{const b=box(),X=p.map(q=>q[0]),Y=p.map(q=>q[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);return lim({x:(x0+x1)/2,y:(y0+y1)/2,u:Math.max((x1-x0)/(b.w-(b.w<450?120:200)),(y1-y0)/(b.h-130),min/Math.min(b.w,b.h))})};
+const pos=x=>x.p||GEO.towns[x.town];
+const fit=ts=>fitP(ts.flatMap(t=>{const q=P0.filter(x=>x.town==t).map(pos);return q.length?q:[GEO.towns[t]]}),30);
+const town=t=>fitP([...P0.filter(x=>x.town==t).map(pos),GEO.towns[t]],7);
+const route=()=>[...new Set([st.t,...P0.map(x=>x.town)])];
+const go=(v,m)=>{mode=m;v=lim(v);cancelAnimationFrame(raf);if(matchMedia('(prefers-reduced-motion:reduce)').matches){V=v;return over()}const a=V,t0=performance.now();const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/450)),e=1-(1-k)**3,q=(v.u/a.u)**e,z=Math.abs(v.u-a.u)<1e-9?e:(a.u*q-a.u)/(v.u-a.u);V={x:a.x+(v.x-a.x)*z,y:a.y+(v.y-a.y)*z,u:a.u*q};over(k<1);if(k<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
+const zoom=(k,px,py)=>{const b=box(),dx=px==null?0:px-b.x-b.w/2,dy=py==null?0:py-b.y-b.h/2,u=Math.min(maxU(),Math.max(minU(),V.u/k));return{x:V.x+dx*(V.u-u),y:V.y+dy*(V.u-u),u}};
+function map(P){P0=P;cancelAnimationFrame(raf);
+ const rt=[...new Set(P.map(x=>x.town))];close=rt.filter(t=>rt.some(q=>t!=q&&dist(t,q)<75));
+ $('zfit').hidden=route().length<2;
+ $('zfit').textContent=close.length==2?`${names(close)}, ${Math.round(dist(...close)/KM)} km apart`:'All stops';
+ $('zt').innerHTML=[...new Set([...rt,st.t])].map(t=>`<button id="zt-${slug(t)}" data-town="${esc(t)}">${t} streets</button>`).join('');
+ if(!$('base')){svg.innerHTML=`<clipPath id="cp"><path d="${GEO.regions.join('')}"/></clipPath><g id="base">${GEO.regions.map(d=>`<path d="${d}" fill="var(--land)"/>`).join('')}<g clip-path="url(#cp)"><path class="r2" d="${GEO.r2}"/><path class="r1" d="${GEO.r1}"/><g id="streets"></g></g>${GEO.regions.map(d=>`<path d="${d}" fill="none" stroke="var(--road)" stroke-width="1"/>`).join('')}</g><g id="over"></g>`}
+ if(mode!='fit'&&mode!='t:'+st.t&&!rt.includes(mode.slice(2)))mode='all';home();over()}
+const home=()=>{V=mode=='fit'?fit(close.length?close:route()):mode=='all'?all():mode.startsWith('t:')?town(mode.slice(2)):lim(V)};
+// street files load only when the map is zoomed in over a town
+async function streets(t){if(ST[t])return;ST[t]={wait:1};$('load').textContent='Loading streets';
+ try{const q=await fetch('streets/'+slug(t)+'.json');if(!q.ok)throw 0;const d=await q.json();ST[t]=d;const g=document.createElementNS('http://www.w3.org/2000/svg','g'),[x,y,w,h]=d.box;
+  g.dataset.s=t;g.innerHTML=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--land)"/>`+[3,2,1].map(k=>`<path class="r${k}" d="${d.r[k-1]}"/>`).join('');$('streets').append(g);$('load').textContent='';over()}
+ catch(e){$('load').textContent='Streets did not load. Zoom out and in to retry.';setTimeout(()=>{delete ST[t];$('load').textContent=''},5000)}}
+function over(anim){
+ const b=box(),u=V.u,W=b.w*u,H=b.h*u,vx=V.x-W/2,vy=V.y-H/2,far=maxU()/u,street=u<.075;
+ svg.setAttribute('viewBox',`${vx} ${vy} ${W} ${H}`);svg.classList.toggle('in',far>1.01);svg.classList.toggle('mid',far>2.2&&!street);svg.classList.toggle('st',street);
+ $('zall').disabled=$('zout').disabled=far<1.01;$('zin').disabled=u<=minU()*1.001;
+ const see=(x,y,m=0)=>x>vx-m&&x<vx+W+m&&y>vy-m&&y<vy+H+m;
+ const R=30;for(const t in GEO.towns){const[x,y]=GEO.towns[t],on=u<.3&&see(x,y,R);if(on&&!anim)streets(t);const g=document.querySelector(`[data-s="${t}"]`);if(g)g.style.display=on?'':'none'}
+ const pw=n=>Math.max(30,n.join(' ').length*9+14)*u,by=new Map();
+ P0.forEach((x,i)=>{const q=pos(x),k=q[0]+','+q[1];if(!by.has(k))by.set(k,{ts:[x.town],ls:[x.p?x.p[2]:x.town],n:[],x:q[0],y:q[1],ex:!!x.p,keys:[k]});by.get(k).n.push(i+1)});
+ // pins that would overlap at this scale are merged into one
+ const pins=[...by.values()],uni=a=>[...new Set(a)];
+ for(let i=0;i<pins.length;i++)for(let j=i+1;j<pins.length;j++){const a=pins[i],c=pins[j];if(Math.abs(a.x-c.x)<(pw(a.n)+pw(c.n))/2&&Math.abs(a.y-c.y)<30*u){pins[i]={ts:uni([...a.ts,...c.ts]),ls:uni([...a.ls,...c.ls]),n:[...a.n,...c.n].sort((p,q)=>p-q),x:(a.x+c.x)/2,y:(a.y+c.y)/2,ex:a.ex&&c.ex,keys:[...a.keys,...c.keys]};pins.splice(j,1);j=i}}
+ const at=q=>{const k=q[0]+','+q[1],p=pins.find(p=>p.keys.includes(k));return p?[p.x,p.y]:q};
+ const seq=P0.map(pos);if(P0[0].town!=st.t)seq.unshift(GEO.towns[st.t]);
+ const L=seq.slice(1).map((q,i)=>{const a=at(seq[i]),c=at(q),k=.16;if(a[0]==c[0]&&a[1]==c[1])return'';return`<path d="M${a[0]} ${a[1]}Q${(a[0]+c[0])/2+(c[1]-a[1])*k} ${(a[1]+c[1])/2-(c[0]-a[0])*k} ${c[0]} ${c[1]}" fill="none" stroke="var(--red)" stroke-width="3" stroke-dasharray="8 5"/>`}).join('');
+ const used=pins.map(p=>[p.x-pw(p.n)/2,p.y-15*u,p.x+pw(p.n)/2,p.y+15*u]),hitB=r=>used.some(q=>r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1]);
+ const label=(t,x,y,gap,fs,must,up)=>{const w=t.length*fs*.58*u,h=fs*1.25*u,g=gap*u;for(const[a,X,Y]of[['start',x+g,y],['end',x-g,y],['middle',x,y+(up+9)*u],['middle',x,y-(up+9)*u]]){const l=a=='start'?X:a=='end'?X-w:X-w/2,r=[l,Y-h/2,l+w,Y+h/2];if(r[0]<vx||r[2]>vx+W||hitB(r))continue;used.push(r);return`<text x="${X}" y="${Y+fs*.36*u}" text-anchor="${a}" font-size="${fs*u}"${must?' style="font-weight:800"':''}>${esc(t)}</text>`}return''};
+ const on=new Set(pins.flatMap(p=>p.ts)),rest=Object.entries(GEO.towns).filter(([t])=>!on.has(t)&&see(...GEO.towns[t])).sort((a,c)=>(c[0]==st.t)-(a[0]==st.t));
+ let marks='',dots='',txt='',hits='';used.push([vx+W-58*u,vy,vx+W,vy+104*u],[vx,vy+H-30*u,vx+W*.32,vy+H]);
+ for(const[,[x,y]]of rest)used.push([x-5*u,y-5*u,x+5*u,y+5*u]);
+ if(street&&!anim)for(const t in ST)for(const[x,y]of ST[t].poi||[])if(see(x,y)&&!used.some(q=>q[4]==x&&q[5]==y))used.push([x-5*u,y-5*u,x+5*u,y+5*u,x,y]);
+ for(const p of pins.sort((a,b)=>b.ex-a.ex)){if(!see(p.x,p.y,40*u))continue;const s=p.n.join(' '),w=pw(p.n),m=p.keys.length>1,hol=far>2.2&&!p.ex;
+  const q=[p.x,p.y,w/u/2+(m?8:5),15,1,21];txt+=label(names(street?p.ls.map(l=>GEO.towns[l]?l+' (town only)':l):p.ts),...q)||(m?label('Tap to separate',...q):street&&!p.ex?label('Town only',...q):'');
+  dots+=`${m?`<rect x="${p.x-w/2-4*u}" y="${p.y-19*u}" width="${w+8*u}" height="${38*u}" rx="${19*u}" fill="none" stroke="var(--red)" stroke-width="${2*u}"/>`:''}<rect x="${p.x-w/2}" y="${p.y-15*u}" width="${w}" height="${30*u}" rx="${15*u}" fill="var(--${hol?'land':'red'})" stroke="var(--red)" stroke-width="${hol?3*u:0}"/><text class="n" x="${p.x}" y="${p.y+5.5*u}" font-size="${15*u}" text-anchor="middle"${hol?' style="fill:var(--red)"':''}>${s}</text>`;
+  hits+=m?`<rect class="t" data-z="${p.keys.join('|')}" x="${p.x-w/2-6*u}" y="${p.y-22*u}" width="${w+12*u}" height="${44*u}" fill="transparent"/>`:street?'':`<circle class="t" data-t="${esc(p.ts[0])}" cx="${p.x}" cy="${p.y}" r="${20*u}" fill="transparent"/>`}
+ for(const[t,[x,y]]of rest){const me=t==st.t;if(!street)dots+=`<circle cx="${x}" cy="${y}" r="${(me?7:4)*u}" fill="var(--${me?'red':'ink'})"/>`;txt+=label(t,x,y,me?11:8,me?15:12.5,me,me?8:6);if(!street)hits=`<circle class="t" data-t="${esc(t)}" cx="${x}" cy="${y}" r="${20*u}" fill="transparent"/>`+hits}
+ if(far>2.2)for(const[t,[x,y]]of Object.entries(GEO.more)){if(!see(x,y))continue;const l=label(t,x,y,7,12,0,5);if(l){dots+=`<circle cx="${x}" cy="${y}" r="${2.5*u}" fill="var(--mute)"/>`;txt+=l}}
+ if(u<.2&&!anim){const done=new Set(),pd=new Set();
+  if(street)for(const t in ST)for(const[x,y,n]of ST[t].poi||[]){if(!see(x,y)||pd.has(x+n))continue;pd.add(x+n);const l=label(n,x,y,9,13,0,6);if(l){marks+=`<rect x="${x-5*u}" y="${y-5*u}" width="${10*u}" height="${10*u}" fill="var(--link)" stroke="var(--land)" stroke-width="${1.5*u}"/>`;txt+=l}}
+  for(const t in ST)for(const[x,y,a,n,k]of[...(ST[t].names||[])].sort((p,q)=>p[4]-q[4])){if((k>2&&u>.035)||done.has(n)||!see(x,y))continue;const w=n.length*6.4*u,c=Math.abs(Math.cos(a*Math.PI/180)),s=Math.abs(Math.sin(a*Math.PI/180)),rw=(w*c+13*u*s)/2,rh=(w*s+13*u*c)/2,r=[x-rw,y-rh,x+rw,y+rh];if(r[0]<vx||r[2]>vx+W||hitB(r))continue;used.push(r);done.add(n);txt+=`<text x="${x}" y="${y+4*u}" font-size="${12*u}" text-anchor="middle" transform="rotate(${a} ${x} ${y})" style="fill:var(--mute)">${n.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</text>`}}
+ const km=[50,20,10,5,2,1,.5,.2,.1].find(k=>k*KM/u<b.w*.3)||.1,sx=vx+6*u,sy=vy+H-8*u;
+ const bar=`<path d="M${sx} ${sy-5*u}V${sy}H${sx+km*KM}V${sy-5*u}" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="${sx}" y="${sy-9*u}" font-size="${12*u}">${km<1?km*1000+' m':km+' km'}</text>`;
+ $('over').innerHTML=`${L}<g stroke-width="${4*u}">${txt}${bar}</g>${marks}${dots}${hits}`;
+}
+const nav=()=>{try{history.replaceState(null,'','#'+tag())}catch(e){}};
+document.addEventListener('change',e=>{const i=e.target.id;
+ if(i=='svc'){st.s=e.target.value;nav();draw()}else if(i=='town'){st.t=e.target.value;nav();draw()}
+ else if(/^o\d$/.test(i)){const o=opts();o[+i[1]]=+e.target.value;st.o[st.s]=o;draw()}
+ else if(e.target.dataset.k){const k=decodeURIComponent(e.target.dataset.k);if(e.target.checked)st.c[k]=1;else delete st.c[k];count();save()}});
+svg.addEventListener('click',e=>{if(moved){moved=0;return}const d=e.target.dataset||{};if(d.z)go(fitP(d.z.split('|').map(k=>k.split(',').map(Number)),3.2),'free');else if(d.t&&d.t!=st.t){st.t=d.t;nav();draw()}});
+$('zt').onclick=e=>{const t=e.target.dataset.town;if(t)go(town(t),'t:'+t)};$('zfit').onclick=()=>go(fit(close.length?close:route()),'fit');$('zall').onclick=()=>go(all(),'all');
+$('zin').onclick=()=>go(zoom(2),'free');$('zout').onclick=()=>go(zoom(1/2),'free');
+svg.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();cancelAnimationFrame(raf);mode='free';V=lim(zoom(Math.exp(-e.deltaY*.01),e.clientX,e.clientY));over()},{passive:false});
+const pt=new Map();
+svg.addEventListener('pointerdown',e=>{if(!pt.size)moved=0;pt.set(e.pointerId,[e.clientX,e.clientY])});
+addEventListener('pointermove',e=>{const o=pt.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY];
+ if(pt.size==1){if(!svg.classList.contains('in')||(!moved&&Math.hypot(n[0]-o[0],n[1]-o[1])<6))return;V=lim({x:V.x-(n[0]-o[0])*V.u,y:V.y-(n[1]-o[1])*V.u,u:V.u})}
+ else{const q=[...pt].find(([i])=>i!=e.pointerId)[1],d=p=>Math.hypot(p[0]-q[0],p[1]-q[1]);V=lim(zoom(d(n)/Math.max(1,d(o)),(n[0]+q[0])/2,(n[1]+q[1])/2))}
+ cancelAnimationFrame(raf);moved=1;mode='free';pt.set(e.pointerId,n);over()});
+for(const k of['pointerup','pointercancel'])addEventListener(k,e=>pt.delete(e.pointerId));
+svg.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+$('reset').onclick=()=>{for(const k in st.c)if(k.startsWith(st.s+'|'))delete st.c[k];draw()};
+$('copy').onclick=async e=>{const b=e.target,x=SV[st.s].n+'\n'+stops().map((p,i)=>`\n${i+1}. ${p.k}, ${p.town}\n${p.items.map(m=>`[${st.c[key(p,i,m)]?'x':' '}] ${m[0]}${m[1]?': '+E(m[1]):m[1]===null?': ask for amount':m[1]===0?': free':''}`).join('\n')}`).join('\n')+'\n\nConfirm fees and offices before you travel.';
+ try{await navigator.clipboard.writeText(x);b.textContent='Copied'}catch(_){b.textContent='Copy is blocked here'}setTimeout(()=>b.textContent='Copy checklist',1800)};
+$('print').onclick=()=>print();$('print').hidden=!own;
+if(own){$('wa').hidden=$('link').hidden=false;$('link').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText(b.dataset.u);b.textContent='Link copied'}catch(_){b.textContent='Copy is blocked here'}setTimeout(()=>b.textContent='Copy link',1800)};
+ if(navigator.geolocation){$('loc').hidden=false;$('loc').onclick=()=>{$('locm').textContent='Finding your nearest town';navigator.geolocation.getCurrentPosition(p=>{const[x0,y1,K,C]=GEO.p,x=(p.coords.longitude-x0)*C*K+12,y=(y1-p.coords.latitude)*K+12;
+   const[t,d]=Object.entries(GEO.towns).map(([t,q])=>[t,Math.hypot(q[0]-x,q[1]-y)/KM]).sort((a,b)=>a[1]-b[1])[0];if(d>80){$('locm').textContent='You seem to be outside Eswatini. Choose a town instead.';return}
+   st.t=t;nav();draw();$('locm').textContent=`Nearest town on this map: ${t}. Your location is not saved or sent.`},()=>{$('locm').textContent='Location is not available. Choose a town instead.'},{timeout:10000,maximumAge:60000})}}
+ if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{})}
+$('nm').textContent=CONFIG.name;$('tg').textContent=CONFIG.tagline;
+addEventListener('hashchange',()=>{if(hs())draw()});
+draw();const sized=new ResizeObserver(()=>{cancelAnimationFrame(raf);home();over()});sized.observe(svg);
+}</script></body></html>

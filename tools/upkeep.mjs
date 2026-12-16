@@ -17,17 +17,25 @@ for(const[k,v]of Object.entries(SV)){const d=Math.round((new Date(v.on).getTime(
 const used={};for(const v of Object.values(SV))for(const s of v.s)(used[s]??=[]).push(v.n);
 // News articles do not change in a useful way, so only official pages are compared.
 const official=u=>/(^|\.)(gov\.sz|ers\.org\.sz|eswatinitradeportal\.com|eswatinihighcommissionlondon\.org\.uk)$/.test(new URL(u).hostname);
-const changed=[],dead=[],unread=[],next={};
+const changed=[],dead=[],unread=[],next={},wait=ms=>new Promise(r=>setTimeout(r,ms)),sha=t=>crypto.createHash('sha256').update(t).digest('hex').slice(0,16);
+const load=async url=>{const r=await fetch(url,{signal:AbortSignal.timeout(45000),headers:{'user-agent':'Indlela upkeep check (+'+CONFIG.repo+')'}});
+ if([404,410].includes(r.status))throw Error('page not found');if(r.status>=500)throw Error('server error '+r.status);
+ return{ok:r.ok,html:/html/.test(r.headers.get('content-type')||''),b:Buffer.from(await r.arrayBuffer())}};
+// The visible words of a page, one piece per tag. Protected email codes and long ids differ on every load.
+const words=b=>b.toString().replace(/<(script|style|noscript)[\s\S]*?<\/\1>/gi,'\n').replace(/<!--[\s\S]*?-->|<[^>]+>/g,'\n').replace(/&#?\w+;/g,' ').replace(/\b[0-9a-f]{16,}\b/gi,'').split('\n').map(l=>l.replace(/\s+/g,' ').trim()).filter(Boolean);
 await Promise.all(Object.keys(used).map(async k=>{const[name,url]=S[k],old=mem[k]||{};let hash=old.h,fail=0,why='';
- try{const r=await fetch(url,{signal:AbortSignal.timeout(45000),headers:{'user-agent':'Indlela upkeep check (+'+CONFIG.repo+')'}});
-  if([404,410].includes(r.status))throw Error('page not found');
-  if(r.status>=500)throw Error('server error '+r.status);
-  if(r.ok&&official(url)){const b=Buffer.from(await r.arrayBuffer()),t=/html/.test(r.headers.get('content-type')||'')?b.toString().replace(/<(script|style|noscript)[\s\S]*?<\/\1>/gi,' ').replace(/<!--[\s\S]*?-->|<[^>]+>/g,' ').replace(/&\w+;/g,' ').replace(/\b[0-9a-f]{16,}\b/gi,'').replace(/\s+/g,' ').trim():b;
-   hash=crypto.createHash('sha256').update(t).digest('hex').slice(0,16);if(old.h&&old.h!==hash)changed.push(`- [ ] [${name}](${url}) changed. Check: ${used[k].join(', ')}`)}
- }catch(e){fail=(old.f||0)+1;why=e.name==='TimeoutError'?'did not answer':e.cause?.code||e.cause?.message||e.message;console.log('could not read',k,url,why)}
- // Government sites are often down for a while, so wait for three failed weeks before raising it.
- if(fail>=3||(fail&&why==='page not found'))dead.push(`- [ ] [${name}](${url}): ${why}, ${fail} week${fail>1?'s':''} running. Used by: ${used[k].join(', ')}`);
- else if(fail)unread.push(`- [${name}](${url}): ${why}`);
+ try{let r=await load(url);
+  if(r.ok&&official(url)){if(r.html){let w=words(r.b);const n=w.length;
+    // Load it twice more and keep only what stays the same, so rotating or timed content is not mistaken for a change.
+    for(let i=0;i<2;i++){await wait(dry?0:4000);const again=new Set(words((await load(url)).b));w=w.filter(l=>again.has(l))}
+    if(w.length<n)console.log('ignored',n-w.length,'moving parts on',k);hash=sha([...new Set(w)].sort().join('\n'))}
+   else hash=sha(r.b);
+   if(old.h&&old.h!==hash)changed.push(`- [ ] [${name}](${url}) changed. Check: ${used[k].join(', ')}`)}
+ }catch(e){fail=(old.f||0)+1;why=e.name==='TimeoutError'||/TIMEOUT/.test(e.cause?.code)?'does not answer':/VERIFY|CERT/.test(e.cause?.code)?'security certificate problem':e.cause?.code||e.message;console.log('could not read',k,url,why)}
+ const line=`[${name}](${url}): ${why}`;
+ // Sites are often down for a while. Raise it when a page is gone, or one that used to load has failed three weeks running.
+ if(why==='page not found'||(fail>=3&&old.h))dead.push(`- [ ] ${line}, ${fail} week${fail>1?'s':''} running. Used by: ${used[k].join(', ')}`);
+ else if(fail)unread.push('- '+line);
  next[k]={h:hash,f:fail}}));
 // A change stays listed until someone updates the service's 'on' date.
 const reports=all.filter(i=>i.state==='OPEN'&&/^(Change|Confirmed):/.test(i.title)).map(i=>`- [ ] #${i.number}`);
@@ -37,7 +45,7 @@ const today=new Date(now).toISOString().slice(0,10),seen=changed.map(l=>[l,today
 for(const[l,d]of mem._c||[])if(!changed.includes(l)&&Object.values(SV).some(v=>l.includes(v.n)&&v.on<=d)){changed.push(l);seen.push([l,d])}
 next._c=seen;const total=due.length+changed.length+dead.length+reports.length;
 const body=`${total?'These need a person to look at them.':(unread.length?'Nothing found, but some pages could not be read. See below.':'Nothing needs doing this week.')} Checked ${new Date(now).toISOString().slice(0,10)}. How this works: [UPKEEP.md](${CONFIG.repo}/blob/main/UPKEEP.md).
-${part('Reports from the public',reports)}${part('Official pages that changed',changed)}${part('Overdue for checking',due)}${part('Pages that no longer load',dead)}${part('Could not be read this week, so changes there would be missed',unread)}${part('Coming up in the next two weeks',soon)}
+${part('Reports from the public',reports)}${part('Official pages that changed',changed)}${part('Overdue for checking',due)}${part('Pages that no longer load',dead)}${part('Pages this check cannot read. Open them by hand when the service is due',unread)}${part('Coming up in the next two weeks',soon)}
 ### Confirmed by an office
 ${Object.keys(SV).length-none.length} of ${Object.keys(SV).length}.${none.length?' Still to confirm: '+none.join(', ')+'.':''}
 <!--state:${Buffer.from(JSON.stringify(next)).toString('base64')}-->`;

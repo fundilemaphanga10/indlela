@@ -12,6 +12,8 @@ The Monday check writes to one issue, **"Upkeep: things to check"**. It opens wh
 
 GitHub pauses scheduled checks after 60 days without activity in a public repository. If that happens, switch it back on in the Actions tab. The overdue notice on the page still works.
 
+**Known gap:** when this was set up in December 2026, `gov.sz` did not answer GitHub's servers and `ers.org.sz` had a certificate problem, so the Monday check could not read those pages. It lists them every week. Until that changes, the three-month check by hand is the only way to catch changes there.
+
 A script can tell that a page changed. It cannot tell whether a fee is right. A person decides that.
 
 ## What you do

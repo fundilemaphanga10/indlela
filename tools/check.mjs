@@ -2,7 +2,7 @@
 // Opens every service with every combination of options and looks for mistakes.
 import fs from 'node:fs';
 const read=f=>fs.readFileSync(new URL('../'+f,import.meta.url),'utf8');
-const {SV,S,GEO,CONFIG,CATS,SS}=new Function(read('config.js')+read('geo.js')+read('services.js')+read('siswati.js')+';return{SV,S,GEO,CONFIG,CATS,SS}')();
+const {SV,S,GEO,CONFIG,CATS,SS,PAGES,HOME}=new Function(read('config.js')+read('geo.js')+read('services.js')+read('siswati.js')+read('pages.js')+';return{SV,S,GEO,CONFIG,CATS,SS,PAGES,HOME}')();
 const bad=[];let n=0;const todo={};
 const said=new Set([...CATS,CONFIG.tagline]),say=s=>s&&(SS[s]?said.add(s):s.split(/(?<=[.?!]) /).forEach(x=>said.add(x)));
 const combos=o=>o.reduce((a,[,c])=>a.flatMap(x=>c.map((_,i)=>[...x,i])),[[]]);
@@ -15,7 +15,11 @@ for(const[k,v]of Object.entries(SV)){
    if(!x.k||!x.d||!x.q)bad.push(`${k} ${c}: a stop is missing its name, description or map search`);
    if(x.at!=='near')for(const t of x.at)if(!GEO.towns[t])bad.push(`${k} ${c}: unknown town "${t}"`);
    for(const m of x.items){if(typeof m[0]!=='string'||!m[0])bad.push(`${k} ${c}: empty item in ${x.k}`);if(m.length>1&&m[1]!==null&&!(Number.isFinite(m[1])&&m[1]>=0))bad.push(`${k} ${c}: bad fee for "${m[0]}"`);if(m[1]===null)(todo[v.n]??=new Set).add(m[0])}}}}
-const page=read('index.html');for(const m of page.matchAll(/(?<![\w.])t\('((?:[^'\\]|\\.)+)'/g))said.add(m[1].replace(/\\u2019/g,'\u2019'));
+for(const k in SV)if(PAGES.filter(p=>p.s==k&&!p.o).length!=1)bad.push(k+': needs exactly one page in pages.js without options');
+for(const p of[...PAGES,HOME]){say(p.n);if(p.t.length>60)bad.push('Title is over 60 letters: '+p.t);if(p.d.length>155)bad.push('Description is over 155 letters: '+p.d);
+ if(p==HOME)continue;if(!SV[p.s])bad.push(p.u+': unknown service');if(!/^[a-z][a-z-]+$/.test(p.u)||/^(streets|icons|tools)$/.test(p.u)||PAGES.filter(q=>q.u==p.u).length>1)bad.push(p.u+': address must be unique, small letters and hyphens');
+ for(const i in p.o||{})if(!SV[p.s].o[i]?.[1][p.o[i]])bad.push(p.u+': unknown option');}
+const page=read('tools/template.html')+read('app.js')+read('view.js');for(const m of page.matchAll(/(?<![\w.])t\('((?:[^'\\]|\\.)+)'/g))said.add(m[1].replace(/\\u2019/g,'\u2019'));
 for(const m of page.matchAll(/ data-t(?=[ >])[^>]*>([^<]+)</g))said.add(m[1]);
 // Every number and {filled-in} word in the English must also be in the siSwati, and the other way round.
 const marks=s=>(s.match(/\{\w+\}|\d+(?:,\d{3})*/g)||[]).sort().join(' ');

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fundilemaphanga10.github.io/indlela/sitemap.xml

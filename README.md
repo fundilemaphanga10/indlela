@@ -51,10 +51,12 @@ Reports are public. Please leave out ID numbers, officials' names and photos of 
 
 | File | What it is |
 |---|---|
-| `index.html` | The page: layout and map code |
-| `config.js` | App name, tagline, contact details for "Report a change", and how many days before a service is due for checking |
 | `services.js` | Services, documents, fees, warnings and sources. **Edit this one to update information** |
+| `pages.js` | Web address, title and description of each service page, as shown in search results |
+| `config.js` | App name, tagline, contact details for "Report a change", and how many days before a service is due for checking |
 | `siswati.js` | siSwati text. Correct the right-hand side of any line |
+| `app.js`, `view.js`, `app.css` | How the page works and looks |
+| `index.html`, `passport/` and the other service folders, `sitemap.xml`, `robots.txt` | **Made automatically. Do not edit.** Change `tools/template.html` or `pages.js` instead |
 | `geo.js` | Country outline, main roads, towns and building pins (generated) |
 | `streets/` | Streets for each town, loaded on zoom (generated) |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Offline use and "add to home screen" |
@@ -111,9 +113,17 @@ Then visit http://localhost:8000
 
 Then change `V` at the top of `sw.js` so returning visitors get the new map. Building pins are listed in `B` inside `tools/2_build.py`.
 
+## Service pages and search engines
+
+Each service has its own page, so people can find it in a search and share it. After every change, GitHub rebuilds the pages by itself (`.github/workflows/pages.yml`). To do it on your computer: `node tools/3_pages.mjs`
+
+To add a service, add it to `services.js`, then add one line for its page in `pages.js`.
+
+`searchable` in `config.js` is `false` for now, which asks search engines not to list the site. Set it to `true` once the site is at its final address, then submit `sitemap.xml` in Google Search Console.
+
 ## Use your own domain
 
-Add it under Settings > Pages > Custom domain, then replace the `fundilemaphanga10.github.io/indlela` address near the top of `index.html` and in this file.
+Add it under Settings > Pages > Custom domain, then change `site` in `config.js` and the link at the top of this file.
 
 ## Privacy
 

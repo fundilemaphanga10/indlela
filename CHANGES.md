@@ -3,6 +3,7 @@
 Newest first. Only changes to services, fees, documents and offices.
 
 ## 16 December 2026
+- Every service now has its own page and address, such as `/passport/`. There is a separate page for a lost ID card. Older links still work.
 - Full name is now Indlela Eswatini. Not connected to Indlela, the health research unit in South Africa.
 - The notice that this is not a government website is larger and at the top of every page, print and shared message.
 - Payments: post offices in all 13 towns on the map take government payments, since 20 October 2025. The guide used to send people to revenue offices. Source: Eswatini Financial Times, 22 October 2025.

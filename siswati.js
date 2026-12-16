@@ -466,5 +466,7 @@ const SS={
 "Next check due: {date}.":"Kutawuhlolwa futsi nga: {date}.",
 "Report it on GitHub":"Sibikele ku-GitHub",
 "See what has changed":"Bona lokuntjintjile",
-"You need a free GitHub account to report. Reports are public, so leave out ID numbers and personal details.":"Udzinga i-GitHub account, ayikhokhelwa. Imibiko ibonwa nguwonkhewonkhe, ngako ungafaki ema-ID number nema-details akho."
+"You need a free GitHub account to report. Reports are public, so leave out ID numbers and personal details.":"Udzinga i-GitHub account, ayikhokhelwa. Imibiko ibonwa nguwonkhewonkhe, ngako ungafaki ema-ID number nema-details akho.",
+"All services":"Tonkhe tinsita",
+"Replace a lost ID card":"Kutfola i-ID card lensha nangabe ilahlekile"
 };

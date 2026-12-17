@@ -11,7 +11,7 @@ const readUrl=()=>{const p=own&&PAGES.find(p=>location.href.startsWith(ROOT+p.u+
 const here=()=>ROOT+pageOf().u+'/#'+slug(st.t);readUrl();
 function draw(){
  const focus=document.activeElement?.id,v=view(ROOT);
- for(const k of['pick','sum','stops','src','online','rep','all'])$(k).innerHTML=v[k];
+ for(const k of['pick','sum','stops','src','online','docs','rep','all'])$(k).innerHTML=v[k];
  $('ok').className=v.late?'warn':SV[st.s].ok?'':'no';$('ok').textContent=v.ok;$('pt').textContent=v.pt;$('po').textContent=v.po;
  const url=here();$('wa').href='https://wa.me/?text='+encodeURIComponent(t('{service} in Eswatini: offices, documents and fees.',{service:tr(svName())})+' '+t('This is not a government website.')+' '+url);$('link').dataset.u=url;
  if(own)document.title=location.href.split(/[?#]/)[0]==ROOT?HOME.t:pageOf().t;
@@ -98,7 +98,7 @@ addEventListener('pointermove',e=>{const o=pt.get(e.pointerId);if(!o)return;cons
 for(const k of['pointerup','pointercancel'])addEventListener(k,e=>pt.delete(e.pointerId));
 svg.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 $('reset').onclick=()=>{for(const k in st.c)if(k.startsWith(st.s+'|'))delete st.c[k];draw()};
-$('copy').onclick=async e=>{const b=e.currentTarget,x=tr(SV[st.s].n)+'\n'+t('This is not a government website.')+'\n'+stops().map((p,i)=>`\n${i+1}. ${tr(p.k)}, ${p.town}\n${p.items.map(m=>`[${st.c[key(p,i,m)]?'x':' '}] ${tr(m[0])}${m[1]?': '+E(m[1]):m[1]===null?': '+t('ask for amount'):m[1]===0?': '+t('Free'):''}`).join('\n')}`).join('\n')+'\n\n'+t('Confirm fees and offices before you travel.');say(b,'Copy checklist','Copied',x)};
+$('copy').onclick=async e=>{const b=e.currentTarget,x=tr(SV[st.s].n)+'\n'+t('This is not a government website.')+'\n'+t('Bring originals and certified copies')+'\n'+stops().map((p,i)=>`\n${i+1}. ${tr(p.k)}, ${p.town}\n${p.items.map(m=>`[${st.c[key(p,i,m)]?'x':' '}] ${tr(m[0])}${m[1]?': '+E(m[1]):m[1]===null?': '+t('ask for amount'):m[1]===0?': '+t('Free'):''}`).join('\n')}`).join('\n')+'\n\n'+t('Confirm fees and offices before you travel.');say(b,'Copy checklist','Copied',x)};
 const say=async(b,was,done,x)=>{try{await navigator.clipboard.writeText(x);b.textContent=t(done)}catch(_){b.textContent=t('Copy is blocked here')}setTimeout(()=>b.textContent=t(was),1800)};
 addEventListener('popstate',()=>{readUrl();draw()});
 // Service links switch in place, without loading a new page.

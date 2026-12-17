@@ -3,6 +3,8 @@
 Newest first. Only changes to services, fees, documents and offices.
 
 ## 17 December 2026
+- Every service now says to bring originals and certified copies, and explains where to get copies certified. This comes from a local report, not from every government page.
+- Affidavits: the guide now names who can take them, from the Commissioners of Oaths Act.
 - siSwati is now available to everyone, marked as a draft translation.
 - Passport: choose 32, 48 or 64 pages. The 48 and 64 page prices come from the High Commission in London and are not confirmed for Eswatini.
 - Travel document: apply at a local Home Affairs service centre, not only in Mbabane. The E152 price for 32 pages was confirmed by the ministry in May 2026. Source: Eswatini Observer, 23 May 2026.

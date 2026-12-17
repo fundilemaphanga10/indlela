@@ -79,3 +79,5 @@ For every office, note: **name, Google Maps pin, opening hours, payment methods,
 - [ ] Are 48 and 64 page passports and travel documents in stock?
 - [ ] Do local service centres take international passport applications, or only headquarters?
 - [ ] Which service centres issue travel documents now? The list is from the 2024/25 annual report
+- [ ] Do all offices want both the original and a certified copy? How recent must the certification be?
+- [ ] Do police stations certify copies free of charge, and at what hours?

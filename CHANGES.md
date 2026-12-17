@@ -2,6 +2,12 @@
 
 Newest first. Only changes to services, fees, documents and offices.
 
+## 17 December 2026
+- siSwati is now available to everyone, marked as a draft translation.
+- Passport: choose 32, 48 or 64 pages. The 48 and 64 page prices come from the High Commission in London and are not confirmed for Eswatini.
+- Travel document: apply at a local Home Affairs service centre, not only in Mbabane. The E152 price for 32 pages was confirmed by the ministry in May 2026. Source: Eswatini Observer, 23 May 2026.
+- Births, marriages and deaths: the towns now come from the ministry's 2024/25 annual report, which adds Siteki and Hlatikhulu.
+
 ## 16 December 2026
 - Every service now has its own page and address, such as `/passport/`. There is a separate page for a lost ID card. Older links still work.
 - Full name is now Indlela Eswatini. Not connected to Indlela, the health research unit in South Africa.

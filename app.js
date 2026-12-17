@@ -114,7 +114,7 @@ const ask=new URLSearchParams(location.search).get('lang'),canSs=CONFIG.siswati|
 const speak=l=>{L2=canSs&&l=='ss'?'ss':'en';if(canSs)st.l=L2;document.documentElement.lang=L2;STAT.forEach(([e,s])=>e.textContent=t(s));
  $('zin').ariaLabel=t('Zoom in');$('zout').ariaLabel=t('Zoom out');$('locm').textContent='';
  $('l-en').ariaPressed=L2=='en';$('l-ss').ariaPressed=L2=='ss';$('tg').textContent=t(CONFIG.tagline);
- $('draft').hidden=L2!='ss'||!!CONFIG.siswati;$('draft').textContent=t('Draft translation. If something is unclear, check the English.')};
+ $('draft').hidden=L2!='ss'||!CONFIG.siswatiDraft;$('draft').textContent=t('Draft translation. If something is unclear, check the English.')};
 $('lang').hidden=!canSs;$('l-en').onclick=()=>{speak('en');draw()};$('l-ss').onclick=()=>{speak('ss');draw()};speak(ask||st.l);
 
 draw();const sized=new ResizeObserver(()=>{cancelAnimationFrame(raf);home();over()});sized.observe(svg);

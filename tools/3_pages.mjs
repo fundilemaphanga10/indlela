@@ -7,7 +7,7 @@ const T=read('tools/template.html'),{CONFIG:C,PAGES,HOME,SV}=A,esc=s=>String(s).
 const put=(f,x)=>{if(!fs.existsSync(at(f))||read(f)!==x)fs.writeFileSync(at(f),x)};
 function page(p){const root=p.u?'../':'./',o=[];for(const i in p.o||{})o[i]=p.o[i];
  A.set({s:p.s,o:{[p.s]:o},t:'Mbabane',c:{}});const v=A.view(root,new Date(SV[p.s].on)),url=C.site+(p.u?p.u+'/':'');
- const D={...v,root,url,site:C.site,name:esc(C.name),tagline:esc(C.tagline),title:esc(p.t),desc:esc(p.d),pt:esc(v.pt),po:esc(v.po),ok:esc(v.ok),h:p.u?'p':'h1',h2:p.u?'h1':'h2',robots:C.searchable?'':'<meta name="robots" content="noindex">\n'};
+ const D={...v,root,url,site:C.site,name:esc(C.name),tagline:esc(C.tagline),title:esc(p.t),desc:esc(p.d),pt:esc(v.pt),po:esc(v.po),ok:esc(v.ok),lang:C.siswati?'':' hidden',h:p.u?'p':'h1',h2:p.u?'h1':'h2',robots:C.searchable?'':'<meta name="robots" content="noindex">\n'};
  return T.replace(/\{\{(\w+)\}\}/g,(_,k)=>{if(!(k in D))throw Error('Unknown placeholder '+k);return D[k]})}
 put('index.html',page({...HOME,s:'id'}));
 for(const p of PAGES){fs.mkdirSync(at(p.u),{recursive:true});put(p.u+'/index.html',page(p))}

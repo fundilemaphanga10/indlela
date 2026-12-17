@@ -72,3 +72,10 @@ For every office, note: **name, Google Maps pin, opening hours, payment methods,
 **Eswatini Revenue Service**
 - [ ] Street address of each service centre
 - [ ] Documents an employed person needs for a TIN
+
+## Added 17 December 2026
+
+- [ ] International passport: exact price in Eswatini for 32, 48 and 64 pages, with fingerprints and stamp
+- [ ] Are 48 and 64 page passports and travel documents in stock?
+- [ ] Do local service centres take international passport applications, or only headquarters?
+- [ ] Which service centres issue travel documents now? The list is from the 2024/25 annual report

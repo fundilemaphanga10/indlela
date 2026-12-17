@@ -482,5 +482,13 @@ const SS={
 "Bring originals and certified copies":"Phatsa ema-original nemakhophi lacinisekisiwe",
 "Bring the original and a certified copy of every ID and certificate, even if a government page asks for only one. Going without can mean a second trip.":"Phatsa i-original nekhophi lecinisekisiwe yayo yonkhe i-ID ne-certificate, nobe ngabe likhasi lahulumende licela kunye kuphela. Nangabe ute kuko, kungenteka kudzingeke ubuye futsi.",
 "To certify a copy, take it with the original to a police station. An officer checks, signs and stamps it.":"Kute ucinisekise ikhophi, yitsatse ne-original uye esiteshini semaphoyisa. Liphoyisa liyayihlola, liyisayine liphindze liyigcive ngesitembu.",
-"Find a police station":"Tfola siteshi semaphoyisa"
+"Find a police station":"Tfola siteshi semaphoyisa",
+"Both parents' birth certificates: originals and certified copies":"Ema-birth certificate abo bobabili batali: ema-original nemakhophi lacinisekisiwe",
+"Both parents' national IDs: originals and certified copies":"Ema-ID abo bobabili batali: ema-original nemakhophi lacinisekisiwe",
+"Name of your chief or indvuna":"Ligama lesikhulu nobe lendvuna yakini",
+"Name of your inkhundla":"Ligama lenkhundla yakini",
+"Name of your bucopho":"Ligama laBucopho wakini",
+"Name of the river in your chiefdom":"Ligama lemfula wesigodzi sakini",
+"The parents’ documents and chiefdom details were reported by someone who knows the process.":"Ema-document ebatali nemininingwane yesigodzi kubikwe ngumuntfu lowati kahle kutsi loku kwentiwa njani.",
+"If a parent has died or cannot help, ask the office what to bring instead.":"Nangabe umtali sewashona nobe angeke asite, buta lihhovisi kutsi uphatse ini esikhundleni saloko."
 };

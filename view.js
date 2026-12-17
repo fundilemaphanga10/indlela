@@ -8,7 +8,7 @@ const day=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'nume
 const slug=t=>t.toLowerCase().replace(/[^a-z]/g,'');
 const dist=(a,b)=>Math.hypot(GEO.towns[a][0]-GEO.towns[b][0],GEO.towns[a][1]-GEO.towns[b][1]);
 const near=l=>l=='near'?st.t:[...l].sort((a,b)=>dist(st.t,a)-dist(st.t,b))[0];
-const opts=()=>SV[st.s].o.map((_,i)=>(st.o[st.s]||[])[i]||0);
+const opts=()=>SV[st.s].o.map(([,c],i)=>{const n=(st.o[st.s]||[])[i];return c[n]?n:0});
 const stops=()=>SV[st.s].f(opts()).map(x=>{const town=near(x.at),p=x.b&&(!x.bt||x.bt.includes(town))&&GEO.b[town]?.[x.b];return{...x,town,p}});
 const E=n=>'E'+n.toLocaleString('en-GB');
 const key=(x,i,m)=>[st.s,x.k,i,m[0]].join('|');

@@ -81,3 +81,4 @@ For every office, note: **name, Google Maps pin, opening hours, payment methods,
 - [ ] Which service centres issue travel documents now? The list is from the 2024/25 annual report
 - [ ] Do all offices want both the original and a certified copy? How recent must the certification be?
 - [ ] Do police stations certify copies free of charge, and at what hours?
+- [ ] Under 16: confirm the parents' documents and chiefdom details, for both passports and travel documents. What if one parent has died or is absent?

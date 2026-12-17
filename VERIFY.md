@@ -82,3 +82,5 @@ For every office, note: **name, Google Maps pin, opening hours, payment methods,
 - [ ] Do all offices want both the original and a certified copy? How recent must the certification be?
 - [ ] Do police stations certify copies free of charge, and at what hours?
 - [ ] Under 16: confirm the parents' documents and chiefdom details, for both passports and travel documents. What if one parent has died or is absent?
+- [ ] Lost passport: exact fee in Eswatini, and whether a police report is always needed
+- [ ] Does the old travel document also have to be handed in when replacing it?

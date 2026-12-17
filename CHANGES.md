@@ -3,6 +3,7 @@
 Newest first. Only changes to services, fees, documents and offices.
 
 ## 17 December 2026
+- Passport: bring your old passport to headquarters. If it is lost, the guide adds a police report and the lost passport price from the High Commission in London. The old passport rule is from a local report.
 - Under 16: passports and travel documents now ask for both parents' birth certificates and IDs, and the names of the chief or indvuna, inkhundla, bucopho and local river. From a local report, not the government page.
 - Every service now says to bring originals and certified copies, and explains where to get copies certified. This comes from a local report, not from every government page.
 - Affidavits: the guide now names who can take them, from the Commissioners of Oaths Act.

@@ -490,5 +490,14 @@ const SS={
 "Name of your bucopho":"Ligama laBucopho wakini",
 "Name of the river in your chiefdom":"Ligama lemfula wesigodzi sakini",
 "The parents’ documents and chiefdom details were reported by someone who knows the process.":"Ema-document ebatali nemininingwane yesigodzi kubikwe ngumuntfu lowati kahle kutsi loku kwentiwa njani.",
-"If a parent has died or cannot help, ask the office what to bring instead.":"Nangabe umtali sewashona nobe angeke asite, buta lihhovisi kutsi uphatse ini esikhundleni saloko."
+"If a parent has died or cannot help, ask the office what to bring instead.":"Nangabe umtali sewashona nobe angeke asite, buta lihhovisi kutsi uphatse ini esikhundleni saloko.",
+"Previous passport":"I-passport yakudzala",
+"I have never had one":"Angikaze ngibe nayo",
+"I still have it":"Ngisenayo",
+"It is lost":"Ilahlekile",
+"Report the loss and ask for a police report.":"Bika kutsi ilahlekile bese ucela i-police report.",
+"Your old passport":"I-passport yakho lendzala",
+"Lost passport replacement, 32 pages (London price list)":"I-passport lensha nangabe ilahlekile, 32 pages (luhlu lwemanani lwaseLondon)",
+"Lost passport replacement, 48 pages (London price list)":"I-passport lensha nangabe ilahlekile, 48 pages (luhlu lwemanani lwaseLondon)",
+"Lost passport replacement, 64 pages (London price list)":"I-passport lensha nangabe ilahlekile, 64 pages (luhlu lwemanani lwaseLondon)"
 };

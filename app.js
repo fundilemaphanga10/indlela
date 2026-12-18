@@ -80,7 +80,11 @@ function over(anim){
  const bar=`<path d="M${sx} ${sy-5*u}V${sy}H${sx+km*KM}V${sy-5*u}" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="${sx}" y="${sy-9*u}" font-size="${12*u}">${km<1?km*1000+' m':km+' km'}</text>`;
  $('over').innerHTML=`${L}<g stroke-width="${4*u}">${txt}${bar}</g>${marks}${dots}${hits}`;
 }
-const nav=how=>{try{history[how||'replaceState'](null,'',own?here().replace('#',(ask?location.search:'')+'#'):'#'+st.s+'-'+slug(st.t))}catch(e){}};
+// Visitor counter (GoatCounter): counts each service page once per visit to it. No cookies, nothing personal.
+let seen=location.pathname;const gc=CONFIG.goatcounter&&own&&!/^(localhost|127\.)/.test(location.hostname);
+if(gc){const g=document.createElement('script');g.async=1;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter='https://'+CONFIG.goatcounter+'.goatcounter.com/count';document.head.append(g)}
+const count2=()=>{if(gc&&location.pathname!=seen){seen=location.pathname;try{window.goatcounter.count({path:seen})}catch(e){}}};
+const nav=how=>{try{history[how||'replaceState'](null,'',own?here().replace('#',(ask?location.search:'')+'#'):'#'+st.s+'-'+slug(st.t))}catch(e){}count2()};
 document.addEventListener('change',e=>{const i=e.target.id;
  if(i=='svc'){st.s=e.target.value;nav();draw()}else if(i=='town'){st.t=e.target.value;nav();draw()}
  else if(/^o\d$/.test(i)){const o=opts();o[+i[1]]=+e.target.value;st.o[st.s]=o;nav();draw()}

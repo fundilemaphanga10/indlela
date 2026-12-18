@@ -16,5 +16,7 @@ const CONFIG={
  // Where the project lives. Used for "Report on GitHub" and the list of changes.
  repo:'https://github.com/fundilemaphanga10/indlela',
  // How many days a service can go before its details are due for checking again.
- reviewDays:90
+ reviewDays:90,
+ // GoatCounter visitor counter: the name chosen at goatcounter.com, e.g. 'indlela-eswatini'. Empty switches it off.
+ goatcounter:''
 };

@@ -127,7 +127,7 @@ Add it under Settings > Pages > Custom domain, then change `site` in `config.js`
 
 ## Privacy
 
-No accounts, cookies or tracking. Ticks and choices are kept in the visitor's own browser. "Use my location" is worked out on the phone and is not sent anywhere. Fonts load from Google Fonts.
+No accounts, cookies or personal tracking. If `goatcounter` is set in `config.js`, a GoatCounter counter records page visits, the site that sent the visitor and the rough country, without cookies or anything that identifies a person. Ticks and choices are kept in the visitor's own browser. "Use my location" is worked out on the phone and is not sent anywhere. Fonts load from Google Fonts.
 
 ## Data credits
 
